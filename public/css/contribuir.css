@@ -1,0 +1,72 @@
+/* ============================================
+   Enviar materiais — contribuições ao acervo
+   ============================================ */
+
+.ct-desc { max-width: 720px; }
+.ct-desc a, .ct-pequeno a { color: var(--color-accent); text-decoration: underline; }
+
+.ct-main { padding: 56px 0 88px; background: var(--color-bg); }
+.ct-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+
+.ct-h2 { font-family: var(--font-display); font-size: 28px; color: var(--color-primary); margin-bottom: 18px; }
+.ct-h3 { font-family: var(--font-display); font-size: 20px; color: var(--color-primary); margin: 32px 0 12px; }
+
+.ct-tipos, .ct-lacunas { list-style: none; display: grid; gap: 10px; }
+.ct-tipos li, .ct-lacunas li { position: relative; padding-left: 20px; color: var(--color-text); }
+.ct-tipos li::before {
+  content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--color-gold);
+}
+.ct-lacunas li::before { content: '→'; position: absolute; left: 0; color: var(--color-accent); font-weight: 700; }
+.ct-pequeno { margin-top: 14px; font-size: 13px; color: var(--color-text-light); }
+
+.ct-cartao {
+  background: var(--color-bg-alt); border: 1px solid var(--color-border);
+  border-radius: var(--radius); padding: 32px;
+}
+.ct-passos { padding-left: 20px; display: grid; gap: 6px; margin-bottom: 24px; color: var(--color-text); }
+
+.ct-form { display: grid; gap: 18px; }
+.ct-campo { display: grid; gap: 6px; border: 0; min-width: 0; }
+.ct-campo label, .ct-campo legend { font-size: 13px; font-weight: 600; color: var(--color-primary); }
+.ct-campo legend { margin-bottom: 8px; }
+.ct-campo input[type="text"], .ct-campo textarea {
+  width: 100%; font: 400 15px var(--font-primary); color: var(--color-text);
+  background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 12px;
+}
+.ct-campo textarea { resize: vertical; }
+.ct-campo input:focus, .ct-campo textarea:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(77, 101, 255, 0.12); }
+.ct-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.ct-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-checks label {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font-weight: 500; font-size: 14px; color: var(--color-text);
+  background: #fff; border: 1px solid var(--color-border); border-radius: 999px; padding: 6px 12px;
+}
+.ct-checks label:has(input:checked) { border-color: var(--color-accent); background: rgba(77, 101, 255, 0.08); }
+.ct-radio { display: flex; gap: 8px; align-items: flex-start; font-weight: 400 !important; font-size: 14px !important; color: var(--color-text) !important; cursor: pointer; margin-top: 4px; }
+.ct-radio input { margin-top: 4px; }
+
+.ct-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ct-sec {
+  font: 600 14px var(--font-primary); color: var(--color-primary); cursor: pointer;
+  background: #fff; border: 1px solid var(--color-border); border-radius: 999px; padding: 11px 20px;
+}
+.ct-sec:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.ct-status { min-height: 1.4em; font-size: 14px; color: var(--color-accent); }
+
+.ct-plano-b { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-border); font-size: 14px; color: var(--color-text-light); }
+.ct-endereco { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+.ct-endereco code {
+  font: 600 15px var(--font-primary); color: var(--color-primary); background: #fff;
+  border: 1px dashed var(--color-border); border-radius: var(--radius-sm); padding: 9px 12px; user-select: all;
+}
+
+.ct-privacidade { margin-top: 40px; font-size: 13px; color: var(--color-text-light); max-width: 720px; }
+
+@media (max-width: 860px) {
+  .ct-grid { grid-template-columns: 1fr; gap: 36px; }
+  .ct-cartao { padding: 22px 18px; }
+  .ct-duas { grid-template-columns: 1fr; }
+}
