@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acervo | Prof. Henrique Elfes</title>
+  <meta name="description" content="Linha do tempo e catálogo da produção intelectual, editorial, tradutória e docente do Prof. Henrique Elfes (1958–2026).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/acervo.css">
+</head>
+<body class="acervo-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="imagens/logo.png" alt="HE" class="nav-logo-img">
+        <span class="logo-text">Prof. Henrique Elfes</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#cursos">Cursos</a></li>
+        <li><a href="videos.html">Vídeos</a></li>
+        <li><a href="acervo.html" class="active">Acervo</a></li>
+        <li><a href="duvidas.html" class="btn btn-nav">Dúvidas</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="tl-section" aria-labelledby="tlTitulo">
+    <div class="container">
+      <header class="tl-header">
+        <p class="tl-kicker">Acervo documental</p>
+        <h1 id="tlTitulo" class="tl-title">Henrique Elfes <span>1958–2026</span></h1>
+        <p class="tl-lead">Cada ponto é um registro público da vida intelectual do professor: livros traduzidos e editados, ensaios, cursos, palestras, gravações e documentos. Arraste a faixa de baixo para comprimir ou expandir o tempo; clique numa era para mergulhar nela; clique num ponto para ver o registro.</p>
+        <dl class="tl-stats" id="tlStats"></dl>
+      </header>
+
+      <div class="tl-controls">
+        <div class="tl-legend" id="tlLegend" role="group" aria-label="Filtrar por tipo"></div>
+        <label class="tl-search">
+          <span class="sr-only">Buscar</span>
+          <input type="search" id="tlBusca" placeholder="Buscar: Chesterton, Castelo, Frankl…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="tl-frame">
+        <div class="tl-range-label" id="tlRangeLabel" aria-live="polite"></div>
+        <div class="tl-stage" id="tlStage" aria-label="Linha do tempo: use o catálogo abaixo para navegar por teclado"></div>
+        <div class="tl-eras" id="tlEras"></div>
+        <div class="tl-axis" id="tlAxis" aria-hidden="true"></div>
+        <div class="tl-overview" id="tlOverview">
+          <div class="tl-overview-bars" id="tlOverviewBars" aria-hidden="true"></div>
+          <div class="tl-brush" id="tlBrush" role="slider" tabindex="0" aria-label="Período visível (setas movem, Shift+setas ampliam)">
+            <span class="tl-handle tl-handle-l" data-h="l"></span>
+            <span class="tl-handle tl-handle-r" data-h="r"></span>
+          </div>
+        </div>
+        <div class="tl-hint">
+          <button type="button" class="tl-reset" id="tlReset">Ver tudo</button>
+          <span id="tlSemData"></span>
+        </div>
+        <div class="tl-tooltip" id="tlTooltip" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="cat-section" aria-labelledby="catTitulo">
+    <div class="container">
+      <div class="cat-head">
+        <h2 id="catTitulo" class="section-title">Catálogo</h2>
+        <p class="cat-sub" id="catResumo"></p>
+      </div>
+      <div class="cat-filtros">
+        <select id="fCategoria" aria-label="Categoria"></select>
+        <select id="fConfianca" aria-label="Confiança">
+          <option value="">Toda confiança</option>
+          <option value="A">A — confirmado em fonte primária</option>
+          <option value="B">B — várias fontes</option>
+          <option value="C">C — pista</option>
+        </select>
+        <label class="cat-check"><input type="checkbox" id="fDisponivel"> Só o que está acessível online</label>
+      </div>
+      <ol class="cat-lista" id="catLista"></ol>
+      <button type="button" class="cat-mais" id="catMais" hidden>Mostrar mais</button>
+
+      <aside class="cat-nota">
+        <h3>Sobre este acervo</h3>
+        <p>Levantamento feito em setembro de 2026 a partir de fontes públicas: catálogos de bibliotecas, sites das editoras e instituições, a revista <em>Dicta&amp;Contradicta</em>, o Internet Archive e os canais de vídeo. <strong>Registros não são obras</strong>: cada reedição, republicação e aula gravada tem sua linha.</p>
+        <p>Confiança: <b>A</b> confirmado em fonte primária ou institucional; <b>B</b> sustentado por várias fontes; <b>C</b> pista ainda não confirmada. Atribuições descartadas não aparecem aqui.</p>
+        <p>Conhece um material que falta, tem uma gravação antiga ou encontrou um erro? Conte pela <a href="duvidas.html">página de dúvidas</a>.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- DETALHE -->
+  <div class="rg-backdrop" id="rgBackdrop" hidden></div>
+  <aside class="rg-drawer" id="rgDrawer" aria-hidden="true" aria-labelledby="rgTitulo" role="dialog">
+    <button type="button" class="rg-fechar" id="rgFechar" aria-label="Fechar">&times;</button>
+    <div id="rgConteudo"></div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; Prof. Henrique Elfes (1958–2026)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/acervo-data.js"></script>
+  <script src="js/acervo.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
