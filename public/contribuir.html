@@ -4,39 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enviar materiais | Prof. Henrique Elfes</title>
-  <meta name="description" content="Tem gravações, apostilas, anotações, fotos ou textos do Prof. Henrique Elfes? Ajude a preservar o acervo.">
+  <meta name="description" content="Tem gravações, apostilas, anotações, fotos ou textos do Prof. Henrique Elfes (1958–2026)? Envie para o acervo e ajude a preservar a obra dele.">
+  <link rel="canonical" href="https://prof-henrique-elfes.vercel.app/contribuir.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Henrique Elfes">
+  <meta property="og:title" content="Enviar materiais para o acervo de Henrique Elfes">
+  <meta property="og:description" content="Tem gravações, apostilas, anotações, fotos ou textos do Prof. Henrique Elfes (1958–2026)? Envie para o acervo e ajude a preservar a obra dele.">
+  <meta property="og:url" content="https://prof-henrique-elfes.vercel.app/contribuir.html">
+  <meta property="og:image" content="https://prof-henrique-elfes.vercel.app/imagens/og-henrique-elfes.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Retrato de Henrique Elfes com o nome e as datas 1958–2026">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f0f1a">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/contribuir.css">
 </head>
 <body>
 
   <!-- NAVBAR -->
-  <nav class="navbar scrolled" id="navbar">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="navbar scrolled" id="navbar" aria-label="Menu principal">
     <div class="container navbar-inner">
       <a href="index.html" class="nav-logo">
-        <img src="imagens/logo.png" alt="HE" class="nav-logo-img">
+        <picture><source srcset="imagens/logo-96.webp" type="image/webp"><img src="imagens/logo-96.png" alt="" width="42" height="40" class="nav-logo-img"></picture>
         <span class="logo-text">Prof. Henrique Elfes</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#cursos">Cursos</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="index.html#cursos">Aulas</a></li>
         <li><a href="videos.html">Vídeos</a></li>
         <li><a href="acervo.html">Acervo</a></li>
-        <li><a href="duvidas.html" class="btn btn-nav">Dúvidas</a></li>
+        <li><a href="contribuir.html" class="btn btn-nav active" aria-current="page">Enviar materiais</a></li>
       </ul>
     </div>
   </nav>
 
+  <main id="conteudo">
   <header class="page-header">
     <div class="container">
       <a href="acervo.html" class="back-link">
@@ -49,7 +65,7 @@
     </div>
   </header>
 
-  <main class="ct-main">
+  <div class="ct-main">
     <div class="container ct-grid">
 
       <section class="ct-coluna" aria-labelledby="procuramos">
@@ -150,13 +166,32 @@
     <div class="container">
       <p class="ct-privacidade">Os materiais são recebidos por quem mantém este site. Não repassamos seus dados. Materiais marcados "só para preservação" ficam guardados de forma privada.</p>
     </div>
+  </div>
+
   </main>
 
   <footer class="footer">
     <div class="container">
-      <div class="footer-bottom">
-        <p>&copy; Prof. Henrique Elfes (1958–2026)</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-text">Prof. Henrique Elfes</span></div>
+          <p class="footer-tagline">1958–2026 · Filosofia, arte e as grandes ideias</p>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-heading">Aulas</h2>
+          <a href="curso.html">Pequena História das Grandes Ideias</a>
+          <a href="historia-filosofia.html">História da Filosofia</a>
+          <a href="religioes.html">As Grandes Religiões</a>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-heading">Acervo</h2>
+          <a href="sobre.html">Sobre o professor</a>
+          <a href="acervo.html">Linha do tempo e catálogo</a>
+          <a href="contribuir.html">Enviar materiais</a>
+          <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener">Canal no YouTube</a>
+        </div>
       </div>
+      <div class="footer-bottom"><p>Site mantido em memória do Prof. Henrique Elfes (1958–2026).</p></div>
     </div>
   </footer>
 

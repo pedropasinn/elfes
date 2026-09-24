@@ -3,797 +3,631 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prof. Henrique Elfes | História da Filosofia</title>
-  <meta name="description" content="Curso de História da Filosofia com os professores Henrique Elfes e Marcelo Consentino. Dos pré-socráticos ao século XX.">
+  <title>História da Filosofia | Prof. Henrique Elfes</title>
+  <meta name="description" content="História da Filosofia: curso dado no Centro de Estudos Universitários do Sumaré (2013–2015) por Henrique Elfes, com aulas de Marcelo Consentino e Marcus Boeira.">
+  <link rel="canonical" href="https://prof-henrique-elfes.vercel.app/historia-filosofia.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Henrique Elfes">
+  <meta property="og:title" content="História da Filosofia | Prof. Henrique Elfes">
+  <meta property="og:description" content="História da Filosofia: curso dado no Centro de Estudos Universitários do Sumaré (2013–2015) por Henrique Elfes, com aulas de Marcelo Consentino e Marcus Boeira.">
+  <meta property="og:url" content="https://prof-henrique-elfes.vercel.app/historia-filosofia.html">
+  <meta property="og:image" content="https://prof-henrique-elfes.vercel.app/imagens/og-henrique-elfes.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Retrato de Henrique Elfes com o nome e as datas 1958–2026">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f0f1a">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "História da Filosofia",
+  "description": "Curso de História da Filosofia do Centro de Estudos Universitários do Sumaré (São Paulo), 2013–2015.",
+  "url": "https://prof-henrique-elfes.vercel.app/historia-filosofia.html",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Organization",
+    "name": "Centro de Estudos Universitários do Sumaré"
+  },
+  "instructor": [
+    {
+      "@type": "Person",
+      "name": "Henrique Elfes",
+      "@id": "https://prof-henrique-elfes.vercel.app/sobre.html#henrique-elfes"
+    },
+    {
+      "@type": "Person",
+      "name": "Marcelo Consentino"
+    },
+    {
+      "@type": "Person",
+      "name": "Marcus Boeira"
+    }
+  ],
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "PT1H"
+  }
+}
+  </script>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="navbar" id="navbar" aria-label="Menu principal">
     <div class="container navbar-inner">
       <a href="index.html" class="nav-logo">
-        <img src="imagens/logo.png" alt="HE" class="nav-logo-img">
+        <picture><source srcset="imagens/logo-96.webp" type="image/webp"><img src="imagens/logo-96.png" alt="" width="42" height="40" class="nav-logo-img"></picture>
         <span class="logo-text">Prof. Henrique Elfes</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="#aulas">Aulas</a></li>
-        <li><a href="curso.html">Grandes Ideias</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="index.html#cursos" class="active" aria-current="page">Aulas</a></li>
+        <li><a href="videos.html">Vídeos</a></li>
         <li><a href="acervo.html">Acervo</a></li>
-        <li><a href="duvidas.html" class="btn btn-nav">Dúvidas</a></li>
+        <li><a href="contribuir.html" class="btn btn-nav">Enviar materiais</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero" id="hero">
-    <div class="hero-overlay"></div>
+  <main id="conteudo">
+  <header class="hero hero-curso" id="hero">
     <div class="container hero-content">
-      <img src="imagens/HF.png" alt="Moeda grega com abelha — símbolo da filosofia" class="hero-logo">
-      <p class="hero-tag">Curso de Filosofia</p>
+      <img src="imagens/hf-112.webp" alt="Moeda grega com abelha, símbolo do curso" class="hero-logo" width="110" height="112">
+      <p class="hero-tag">Curso em vídeo · 2013–2015</p>
       <h1 class="hero-title">História da<br><em>Filosofia</em></h1>
-      <p class="hero-subtitle">Dos pré-socráticos ao século XX &mdash; uma jornada completa pela história do pensamento filosófico ocidental.<br><strong>Com os professores Henrique Elfes e Marcelo Consentino.</strong></p>
+      <p class="hero-subtitle">Curso dado no Centro de Estudos Universitários do Sumaré, em São Paulo, de 2013 a 2015, dos pré-socráticos ao personalismo do século XX.</p>
       <div class="hero-cta">
-        <a href="#aulas" class="btn btn-primary">Ver Aulas</a>
-        <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFid17GxrePYsJz31DU7bHPEr" target="_blank" rel="noopener" class="btn btn-outline">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          Playlist no YouTube
-        </a>
+        <a href="#aulas" class="btn btn-primary">Ver as aulas</a>
+        <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFid17GxrePYsJz31DU7bHPEr" target="_blank" rel="noopener" class="btn btn-outline"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Playlist no YouTube</a>
       </div>
       <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-number">37</span>
-          <span class="stat-label">Aulas</span>
-        </div>
+        <div class="stat"><span class="stat-number">36</span><span class="stat-label">Aulas</span></div>
         <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-number">2</span>
-          <span class="stat-label">Professores</span>
-        </div>
+        <div class="stat"><span class="stat-number">3</span><span class="stat-label">Professores</span></div>
       </div>
     </div>
   </header>
 
-  <!-- AULAS -->
-  <section class="section section-modules" id="aulas">
+  <section class="section section-modules" id="aulas" aria-labelledby="aulasTitulo">
     <div class="container">
-      <p class="section-tag center">Conteúdo do Curso</p>
-      <h2 class="section-title center">Aulas</h2>
-      <p class="section-desc center">Ministrado pelos professores Henrique Elfes e Marcelo Consentino. Clique para expandir e acessar as aulas.</p>
+      <p class="section-tag center">Conteúdo do curso</p>
+      <h2 class="section-title center" id="aulasTitulo">Aulas</h2>
+      <div class="creditos-curso">
+        <p>As aulas são de <strong>Henrique Elfes</strong>, exceto as aulas 4, 5 e 7 (Platão), de <strong>Marcelo Consentino</strong>, e a aula 8 (Ética aristotélica), de <strong>Marcus Boeira</strong>.</p>
+        <p>O curso tinha 36 aulas, em três módulos: filosofia antiga; patrística e medieval; moderna e contemporânea. A aula 32, sobre Nietzsche, está dividida em dois vídeos. A lista abaixo segue esses três períodos; a fronteira exata entre os módulos não foi documentada. No fim, uma aula avulsa de 2017.</p>
+      </div>
 
-      <!-- BLOCO 1: Filosofia Antiga -->
-      <div class="module" id="modulo1">
-        <button class="module-header" aria-expanded="false" aria-controls="module1-content">
+      <section class="module module-aberto" id="bloco1" aria-labelledby="bloco1titulo">
+        <div class="module-header module-header-static">
           <div class="module-info">
-            <span class="module-number">Bloco 1</span>
-            <h3 class="module-title">Filosofia Antiga</h3>
-            <span class="module-count">7 aulas</span>
+            <h3 class="module-title" id="bloco1titulo">Filosofia antiga</h3>
+            <span class="module-count">10 vídeos</span>
           </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module1-content">
+        </div>
+        <div class="module-content open">
           <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=1">
-              <div class="lesson-number">01</div>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">01</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">O que é Filosofia?</h4>
-                <p class="lesson-desc">Introdução ao pensamento filosófico</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 1: </span>O que é Filosofia?</h4>
+                <p class="lesson-desc">Aula de abertura do curso</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/VDmL97qcNsg" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
-                  <a href="aula.html?curso=historia-filosofia&n=1" class="lesson-link lesson-link-diagrama">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-                    Ver esquemas
-                  </a>
+                  <a href="https://youtu.be/VDmL97qcNsg" class="lesson-link" data-video="VDmL97qcNsg" data-titulo="Aula 1 — O que é Filosofia?" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  <a href="aula.html?curso=historia-filosofia&amp;n=1" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ver esquemas</a>
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=2">
-              <div class="lesson-number">02</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">02</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Os Pré-socráticos</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 2: </span>Os Pré-socráticos</h4>
                 <p class="lesson-desc">Os primeiros filósofos</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/KQE4rcsBISg" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/KQE4rcsBISg" class="lesson-link" data-video="KQE4rcsBISg" data-titulo="Aula 2 — Os Pré-socráticos" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=3">
-              <div class="lesson-number">03</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">03</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Sócrates</h4>
-                <p class="lesson-desc">O mestre da maiêutica</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 3: </span>Sócrates</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/7f1bRh3A2JA" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/7f1bRh3A2JA" class="lesson-link" data-video="7f1bRh3A2JA" data-titulo="Aula 3 — Sócrates" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=4">
-              <div class="lesson-number">04</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">04</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Platão (Parte I)</h4>
-                <p class="lesson-desc">O mundo das ideias</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 4: </span>Platão (parte I)</h4>
+                <p class="lesson-credito lesson-credito-outro">Aula de Marcelo Consentino</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/vuT3t_MXpd4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/vuT3t_MXpd4" class="lesson-link" data-video="vuT3t_MXpd4" data-titulo="Aula 4 — Platão (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=5">
-              <div class="lesson-number">05</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">05</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Platão (Parte II)</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 5: </span>Platão (parte II)</h4>
+                <p class="lesson-credito lesson-credito-outro">Aula de Marcelo Consentino</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/GD1YPzBSRe4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/GD1YPzBSRe4" class="lesson-link" data-video="GD1YPzBSRe4" data-titulo="Aula 5 — Platão (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=6">
-              <div class="lesson-number">06</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">06</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Platão (Parte III)</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 6: </span>Platão (parte III)</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/9foXl7mtlVg" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/9foXl7mtlVg" class="lesson-link" data-video="9foXl7mtlVg" data-titulo="Aula 6 — Platão (parte III)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=7">
-              <div class="lesson-number">07</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">07</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Platão (Parte IV)</h4>
-                <p class="lesson-desc">Conclusão de Platão</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 7: </span>Platão (parte IV)</h4>
+                <p class="lesson-credito lesson-credito-outro">Aula de Marcelo Consentino</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/unRHVuE1xQQ" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/unRHVuE1xQQ" class="lesson-link" data-video="unRHVuE1xQQ" data-titulo="Aula 7 — Platão (parte IV)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCO 2: Aristóteles -->
-      <div class="module" id="modulo2">
-        <button class="module-header" aria-expanded="false" aria-controls="module2-content">
-          <div class="module-info">
-            <span class="module-number">Bloco 2</span>
-            <h3 class="module-title">Aristóteles</h3>
-            <span class="module-count">3 aulas</span>
-          </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module2-content">
-          <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=8">
-              <div class="lesson-number">08</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">08</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Introdução à Ética Aristotélica</h4>
-                <p class="lesson-desc">A ética das virtudes</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 8: </span>Introdução à Ética Aristotélica</h4>
+                <p class="lesson-credito lesson-credito-outro">Aula de Marcus Boeira</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/6M5pjuqyCQE" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/6M5pjuqyCQE" class="lesson-link" data-video="6M5pjuqyCQE" data-titulo="Aula 8 — Introdução à Ética Aristotélica" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=9">
-              <div class="lesson-number">09</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">09</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Antropologia Aristotélica (Parte I)</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 9: </span>Antropologia Aristotélica (parte I)</h4>
                 <p class="lesson-desc">A visão de homem em Aristóteles</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/kUCNTk82XwA" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/kUCNTk82XwA" class="lesson-link" data-video="kUCNTk82XwA" data-titulo="Aula 9 — Antropologia Aristotélica (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=10">
-              <div class="lesson-number">10</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">10</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Antropologia Aristotélica (Parte II)</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 10: </span>Antropologia Aristotélica (parte II)</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/FKtIuHtCUE8" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/FKtIuHtCUE8" class="lesson-link" data-video="FKtIuHtCUE8" data-titulo="Aula 10 — Antropologia Aristotélica (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
+            </article>
           </div>
         </div>
-      </div>
-
-      <!-- BLOCO 3: Filosofia Medieval -->
-      <div class="module" id="modulo3">
-        <button class="module-header" aria-expanded="false" aria-controls="module3-content">
+      </section>
+      <section class="module module-aberto" id="bloco2" aria-labelledby="bloco2titulo">
+        <div class="module-header module-header-static">
           <div class="module-info">
-            <span class="module-number">Bloco 3</span>
-            <h3 class="module-title">Filosofia Medieval</h3>
-            <span class="module-count">8 aulas</span>
+            <h3 class="module-title" id="bloco2titulo">Filosofia patrística e medieval</h3>
+            <span class="module-count">8 vídeos</span>
           </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module3-content">
+        </div>
+        <div class="module-content open">
           <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=11">
-              <div class="lesson-number">11</div>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">11</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">O Conceito de Pessoa</h4>
-                <p class="lesson-desc">As primeiras heresias cristãs</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 11: </span>O Conceito de Pessoa e as Primeiras Heresias Cristãs</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/Pa1jVmuzyyM" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/Pa1jVmuzyyM" class="lesson-link" data-video="Pa1jVmuzyyM" data-titulo="Aula 11 — O Conceito de Pessoa e as Primeiras Heresias Cristãs" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=12">
-              <div class="lesson-number">12</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">12</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Santo Agostinho</h4>
-                <p class="lesson-desc">O pensamento agostiniano</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 12: </span>Santo Agostinho</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/DbRrjdxdOLY" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/DbRrjdxdOLY" class="lesson-link" data-video="DbRrjdxdOLY" data-titulo="Aula 12 — Santo Agostinho" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=13">
-              <div class="lesson-number">13</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">13</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">A Metafísica de São Tomás de Aquino</h4>
-                <p class="lesson-desc">O tomismo</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 13: </span>A Metafísica de São Tomás de Aquino</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/wZsXZlysPEY" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/wZsXZlysPEY" class="lesson-link" data-video="wZsXZlysPEY" data-titulo="Aula 13 — A Metafísica de São Tomás de Aquino" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=14">
-              <div class="lesson-number">14</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">14</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">São Tomás de Aquino e as Cinco Vias</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 14: </span>São Tomás de Aquino e as Cinco Vias</h4>
                 <p class="lesson-desc">As provas da existência de Deus</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/wMXW64yGvFY" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/wMXW64yGvFY" class="lesson-link" data-video="wMXW64yGvFY" data-titulo="Aula 14 — São Tomás de Aquino e as Cinco Vias" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=15">
-              <div class="lesson-number">15</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">15</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Fundamentos da Moral Tomista (Parte I)</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 15: </span>Fundamentos da Moral Tomista (parte I)</h4>
                 <p class="lesson-desc">A ética de São Tomás</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/hMbMOhBDuOw" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/hMbMOhBDuOw" class="lesson-link" data-video="hMbMOhBDuOw" data-titulo="Aula 15 — Fundamentos da Moral Tomista (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=16">
-              <div class="lesson-number">16</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">16</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Fundamentos da Moral Tomista (Parte II)</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 16: </span>Fundamentos da Moral Tomista (parte II)</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/a3PMQ8aEqf4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/a3PMQ8aEqf4" class="lesson-link" data-video="a3PMQ8aEqf4" data-titulo="Aula 16 — Fundamentos da Moral Tomista (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=17">
-              <div class="lesson-number">17</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">17</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">O Nominalismo</h4>
-                <p class="lesson-desc">A crise da filosofia medieval</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 17: </span>O Nominalismo</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/AqQtqBcb1os" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/AqQtqBcb1os" class="lesson-link" data-video="AqQtqBcb1os" data-titulo="Aula 17 — O Nominalismo" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=18">
-              <div class="lesson-number">18</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">18</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">São Tomás de Aquino: Antropologia</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 18: </span>São Tomás de Aquino: Antropologia</h4>
                 <p class="lesson-desc">A visão tomista do homem</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/nhraHXdXzh0" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/nhraHXdXzh0" class="lesson-link" data-video="nhraHXdXzh0" data-titulo="Aula 18 — São Tomás de Aquino: Antropologia" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
+            </article>
           </div>
         </div>
-      </div>
-
-      <!-- BLOCO 4: Filosofia Moderna -->
-      <div class="module" id="modulo4">
-        <button class="module-header" aria-expanded="false" aria-controls="module4-content">
+      </section>
+      <section class="module module-aberto" id="bloco3" aria-labelledby="bloco3titulo">
+        <div class="module-header module-header-static">
           <div class="module-info">
-            <span class="module-number">Bloco 4</span>
-            <h3 class="module-title">Filosofia Moderna</h3>
-            <span class="module-count">11 aulas</span>
+            <h3 class="module-title" id="bloco3titulo">Filosofia moderna e contemporânea</h3>
+            <span class="module-count">19 vídeos</span>
           </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module4-content">
+        </div>
+        <div class="module-content open">
           <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=19">
-              <div class="lesson-number">19</div>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">19</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Descartes e a Dúvida Metódica</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 19: </span>Descartes e a Dúvida Metódica</h4>
                 <p class="lesson-desc">O racionalismo cartesiano</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/kMyxRnuUV9o" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/kMyxRnuUV9o" class="lesson-link" data-video="kMyxRnuUV9o" data-titulo="Aula 19 — Descartes e a Dúvida Metódica" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=20">
-              <div class="lesson-number">20</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">20</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Francis Bacon e o Método Científico</h4>
-                <p class="lesson-desc">O empirismo britânico</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 20: </span>Francis Bacon e o Método Científico</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/IjyN-b6Z84A" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/IjyN-b6Z84A" class="lesson-link" data-video="IjyN-b6Z84A" data-titulo="Aula 20 — Francis Bacon e o Método Científico" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=21">
-              <div class="lesson-number">21</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">21</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Espinoza</h4>
-                <p class="lesson-desc">Deus sive Natura</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 21: </span>Espinoza</h4>
+                <p class="lesson-desc"><i>Deus sive Natura</i></p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/MpllUngZZXQ" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/MpllUngZZXQ" class="lesson-link" data-video="MpllUngZZXQ" data-titulo="Aula 21 — Espinoza" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=22">
-              <div class="lesson-number">22</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">22</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Hobbes e o Contrato Social</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 22: </span>Hobbes e o Contrato Social</h4>
                 <p class="lesson-desc">Filosofia política moderna</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/GK575P79cZM" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/GK575P79cZM" class="lesson-link" data-video="GK575P79cZM" data-titulo="Aula 22 — Hobbes e o Contrato Social" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=23">
-              <div class="lesson-number">23</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">23</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Leibniz</h4>
-                <p class="lesson-desc">As mônadas e a harmonia preestabelecida</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 23: </span>Leibniz</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/2sSK88BqFvI" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/2sSK88BqFvI" class="lesson-link" data-video="2sSK88BqFvI" data-titulo="Aula 23 — Leibniz" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=24">
-              <div class="lesson-number">24</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">24</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">David Hume e o Empirismo</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 24: </span>David Hume e o Empirismo</h4>
                 <p class="lesson-desc">O ceticismo humeano</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/OkDS2t2i_e4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/OkDS2t2i_e4" class="lesson-link" data-video="OkDS2t2i_e4" data-titulo="Aula 24 — David Hume e o Empirismo" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=25">
-              <div class="lesson-number">25</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">25</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Newton</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 25: </span>Newton</h4>
                 <p class="lesson-desc">Ciência e filosofia natural</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/EazTKOMyXW4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/EazTKOMyXW4" class="lesson-link" data-video="EazTKOMyXW4" data-titulo="Aula 25 — Newton" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=26">
-              <div class="lesson-number">26</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">26</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Kant I</h4>
-                <p class="lesson-desc">A crítica da razão pura</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 26: </span>Kant I</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/EqGepw832P4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/EqGepw832P4" class="lesson-link" data-video="EqGepw832P4" data-titulo="Aula 26 — Kant I" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=27">
-              <div class="lesson-number">27</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">27</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Kant II</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 27: </span>Kant II</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/fnb_gF1UX-M" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/fnb_gF1UX-M" class="lesson-link" data-video="fnb_gF1UX-M" data-titulo="Aula 27 — Kant II" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=28">
-              <div class="lesson-number">28</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">28</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Idealismo Alemão</h4>
-                <p class="lesson-desc">Fichte, Schelling e Hegel</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 28: </span>Idealismo Alemão</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/pU58FTea_jI" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/pU58FTea_jI" class="lesson-link" data-video="pU58FTea_jI" data-titulo="Aula 28 — Idealismo Alemão" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=29">
-              <div class="lesson-number">29</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">29</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Marx</h4>
-                <p class="lesson-desc">O materialismo dialético</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 29: </span>Marx</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/KCThDSiJHr8" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/KCThDSiJHr8" class="lesson-link" data-video="KCThDSiJHr8" data-titulo="Aula 29 — Marx" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-      <!-- BLOCO 5: Filosofia Contemporânea -->
-      <div class="module" id="modulo5">
-        <button class="module-header" aria-expanded="false" aria-controls="module5-content">
-          <div class="module-info">
-            <span class="module-number">Bloco 5</span>
-            <h3 class="module-title">Filosofia Contemporânea</h3>
-            <span class="module-count">8 aulas</span>
-          </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module5-content">
-          <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=30">
-              <div class="lesson-number">30</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">30</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Kierkegaard I</h4>
-                <p class="lesson-desc">O pai do existencialismo</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 30: </span>Kierkegaard I</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/XHUiSGO6UsE" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/XHUiSGO6UsE" class="lesson-link" data-video="XHUiSGO6UsE" data-titulo="Aula 30 — Kierkegaard I" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=31">
-              <div class="lesson-number">31</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">31</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Kierkegaard II</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 31: </span>Kierkegaard II</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/bte44zs5yBc" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/bte44zs5yBc" class="lesson-link" data-video="bte44zs5yBc" data-titulo="Aula 31 — Kierkegaard II" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=32">
-              <div class="lesson-number">32</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">32</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Nietzsche (Parte 1)</h4>
-                <p class="lesson-desc">A transvaloração dos valores</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 32: </span>Nietzsche (parte 1)</h4>
+                <p class="lesson-nota">Atribuição a Henrique Elfes provável, a confirmar</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/VLj4AMjIZAI" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/VLj4AMjIZAI" class="lesson-link" data-video="VLj4AMjIZAI" data-titulo="Aula 32 — Nietzsche (parte 1)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=33">
-              <div class="lesson-number">33</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">32</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Nietzsche (Parte 2)</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 32: </span>Nietzsche (parte 2)</h4>
+                <p class="lesson-nota">Atribuição a Henrique Elfes provável, a confirmar</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/mXTRWp5PeM4" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/mXTRWp5PeM4" class="lesson-link" data-video="mXTRWp5PeM4" data-titulo="Aula 32 — Nietzsche (parte 2)" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=34">
-              <div class="lesson-number">34</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">33</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Tendências do Final do Século XIX</h4>
-                <p class="lesson-desc">Correntes filosóficas</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 33: </span>Tendências Filosóficas do Final do Século XIX</h4>
+                
                 <div class="lesson-links">
-                  <a href="https://youtu.be/JXFuyrIgg0g" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/JXFuyrIgg0g" class="lesson-link" data-video="JXFuyrIgg0g" data-titulo="Aula 33 — Tendências Filosóficas do Final do Século XIX" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=35">
-              <div class="lesson-number">35</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">34</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Escola de Frankfurt</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 34: </span>Escola de Frankfurt</h4>
                 <p class="lesson-desc">Teoria crítica</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/9ul44u79I8k" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/9ul44u79I8k" class="lesson-link" data-video="9ul44u79I8k" data-titulo="Aula 34 — Escola de Frankfurt" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=36">
-              <div class="lesson-number">36</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">35</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Personalismo I</h4>
+                <h4 class="lesson-title"><span class="sr-only">Aula 35: </span>Personalismo I</h4>
                 <p class="lesson-desc">A filosofia da pessoa</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/aUqhbVRGkJA" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/aUqhbVRGkJA" class="lesson-link" data-video="aUqhbVRGkJA" data-titulo="Aula 35 — Personalismo I" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=37">
-              <div class="lesson-number">37</div>
+            </article>
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">36</div>
               <div class="lesson-body">
-                <h4 class="lesson-title">Personalismo II</h4>
-                <p class="lesson-desc">Continuação</p>
+                <h4 class="lesson-title"><span class="sr-only">Aula 36: </span>Personalismo II</h4>
+                <p class="lesson-desc">A última aula do curso</p>
                 <div class="lesson-links">
-                  <a href="https://youtu.be/xudHtt8k4yA" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
+                  <a href="https://youtu.be/xudHtt8k4yA" class="lesson-link" data-video="xudHtt8k4yA" data-titulo="Aula 36 — Personalismo II" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
                 </div>
               </div>
-            </div>
-
+            </article>
           </div>
         </div>
-      </div>
-
-      <!-- AULA EXTRA -->
-      <div class="module" id="modulo6">
-        <button class="module-header" aria-expanded="false" aria-controls="module6-content">
+      </section>
+      <section class="module module-aberto" id="bloco4" aria-labelledby="bloco4titulo">
+        <div class="module-header module-header-static">
           <div class="module-info">
-            <span class="module-number">Extra</span>
-            <h3 class="module-title">Aula Complementar</h3>
-            <span class="module-count">1 aula</span>
-          </div>
-          <span class="module-chevron">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div class="module-content" id="module6-content">
-          <div class="lessons-grid">
-
-            <div class="lesson-card" data-aula-page="aula.html?curso=historia-filosofia&n=38">
-              <div class="lesson-number">&bull;</div>
-              <div class="lesson-body">
-                <h4 class="lesson-title">Niilismos</h4>
-                <p class="lesson-desc">O nada como horizonte filosófico</p>
-                <div class="lesson-links">
-                  <a href="https://youtu.be/ChwPQm5oCYw" target="_blank" rel="noopener" class="lesson-link">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Assistir aula
-                  </a>
-                </div>
-              </div>
-            </div>
-
+            <h3 class="module-title" id="bloco4titulo">Aula avulsa</h3>
+            <span class="module-count">1 vídeo</span>
           </div>
         </div>
-      </div>
-
+        <div class="module-content open">
+          <div class="lessons-grid">
+            <article class="lesson-card">
+              <div class="lesson-number" aria-hidden="true">·</div>
+              <div class="lesson-body">
+                <h4 class="lesson-title"><span class="sr-only">Aula avulsa: </span>Niilismos</h4>
+                <p class="lesson-desc">Aula avulsa, publicada em 2017, fora do curso de 2013–2015</p>
+                <div class="lesson-links">
+                  <a href="https://youtu.be/ChwPQm5oCYw" class="lesson-link" data-video="ChwPQm5oCYw" data-titulo="Aula avulsa — Niilismos" data-grupo="História da Filosofia" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Assistir</a>
+                  
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="footer" id="contato">
+  <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-icon">&#966;</span>
-            <span class="logo-text">Prof. Henrique Elfes</span>
-          </div>
-          <p class="footer-tagline">História da Filosofia</p>
-          <div class="footer-social">
-            <a href="https://www.instagram.com/henrique.elfes/" target="_blank" rel="noopener" aria-label="Instagram">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-            </a>
-            <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener" aria-label="YouTube">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            </a>
-          </div>
+          <div class="footer-logo"><span class="logo-text">Prof. Henrique Elfes</span></div>
+          <p class="footer-tagline">1958–2026 · Filosofia, arte e as grandes ideias</p>
         </div>
         <div class="footer-links">
-          <h4 class="footer-heading">Cursos</h4>
+          <h2 class="footer-heading">Aulas</h2>
           <a href="curso.html">Pequena História das Grandes Ideias</a>
           <a href="historia-filosofia.html">História da Filosofia</a>
           <a href="religioes.html">As Grandes Religiões</a>
         </div>
         <div class="footer-links">
-          <h4 class="footer-heading">Links</h4>
-          <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener">YouTube</a>
-          <a href="https://www.instagram.com/henrique.elfes/" target="_blank" rel="noopener">Instagram</a>
-          <a href="duvidas.html">Formulário de Dúvidas</a>
+          <h2 class="footer-heading">Acervo</h2>
+          <a href="sobre.html">Sobre o professor</a>
+          <a href="acervo.html">Linha do tempo e catálogo</a>
+          <a href="contribuir.html">Enviar materiais</a>
+          <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener">Canal no YouTube</a>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 Prof. Henrique Elfes. Todos os direitos reservados.</p>
-      </div>
+      <div class="footer-bottom"><p>Site mantido em memória do Prof. Henrique Elfes (1958–2026).</p></div>
     </div>
   </footer>
 
-  <!-- PEEK MODAL -->
   <div class="peek-overlay" id="peekOverlay"></div>
-  <aside class="peek-modal" id="peekModal">
+  <aside class="peek-modal" id="peekModal" role="dialog" aria-modal="true" aria-labelledby="peekTitle" aria-hidden="true" inert>
     <div class="peek-header">
       <div class="peek-header-info">
         <span class="peek-module-badge" id="peekModuleBadge"></span>
-        <h2 class="peek-title" id="peekTitle"></h2>
-        <p class="peek-desc" id="peekDesc"></p>
+        <h2 class="peek-title" id="peekTitle">Vídeo</h2>
       </div>
       <div class="peek-header-actions">
-        <a href="#" target="_blank" rel="noopener" class="peek-external-link" id="peekYoutubeLink" title="Abrir no YouTube">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="peek-external-link" id="peekYoutubeLink" aria-label="Abrir no YouTube" title="Abrir no YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
-        <button class="peek-close" id="peekClose" aria-label="Fechar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button type="button" class="peek-close" id="peekClose" aria-label="Fechar vídeo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
     <div class="peek-body">
-      <div class="peek-section">
-        <div class="peek-section-label">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          Videoaula
-        </div>
-        <div class="peek-video-container">
-          <iframe id="peekVideo" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-      </div>
+      <div class="peek-video-container" id="peekPlayer"></div>
     </div>
   </aside>
-
   <script src="js/script.js"></script>
 </body>
 </html>

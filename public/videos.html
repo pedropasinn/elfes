@@ -3,224 +3,885 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vídeos & Reflexões | Prof. Henrique Elfes</title>
-  <meta name="description" content="Todos os vídeos do Prof. Henrique Elfes — aulas de filosofia, reflexões e análises.">
+  <title>Vídeos | Prof. Henrique Elfes</title>
+  <meta name="description" content="Videoteca de Henrique Elfes (1958–2026): as aulas da Pequena História das Grandes Ideias, da História da Filosofia, das Grandes Religiões e as reflexões do canal.">
+  <link rel="canonical" href="https://prof-henrique-elfes.vercel.app/videos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prof. Henrique Elfes">
+  <meta property="og:title" content="Vídeos | Prof. Henrique Elfes">
+  <meta property="og:description" content="Videoteca de Henrique Elfes (1958–2026): as aulas da Pequena História das Grandes Ideias, da História da Filosofia, das Grandes Religiões e as reflexões do canal.">
+  <meta property="og:url" content="https://prof-henrique-elfes.vercel.app/videos.html">
+  <meta property="og:image" content="https://prof-henrique-elfes.vercel.app/imagens/og-henrique-elfes.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Retrato de Henrique Elfes com o nome e as datas 1958–2026">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f0f1a">
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Vídeos de Henrique Elfes",
+  "url": "https://prof-henrique-elfes.vercel.app/videos.html",
+  "inLanguage": "pt-BR",
+  "about": {
+    "@id": "https://prof-henrique-elfes.vercel.app/sobre.html#henrique-elfes"
+  }
+}
+  </script>
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar scrolled" id="navbar">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="navbar scrolled" id="navbar" aria-label="Menu principal">
     <div class="container navbar-inner">
       <a href="index.html" class="nav-logo">
-        <img src="imagens/logo.png" alt="HE" class="nav-logo-img">
+        <picture><source srcset="imagens/logo-96.webp" type="image/webp"><img src="imagens/logo-96.png" alt="" width="42" height="40" class="nav-logo-img"></picture>
         <span class="logo-text">Prof. Henrique Elfes</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html#cursos">Cursos</a></li>
-        <li><a href="videos.html">Vídeos</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="index.html#cursos">Aulas</a></li>
+        <li><a href="videos.html" class="active" aria-current="page">Vídeos</a></li>
         <li><a href="acervo.html">Acervo</a></li>
-        <li><a href="duvidas.html" class="btn btn-nav">Dúvidas</a></li>
+        <li><a href="contribuir.html" class="btn btn-nav">Enviar materiais</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HEADER -->
+  <main id="conteudo">
   <header class="page-header">
     <div class="container">
-      <a href="index.html" class="back-link">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-        Voltar
-      </a>
-      <p class="section-tag">Biblioteca de Vídeos</p>
-      <h1 class="section-title">Vídeos &amp; Reflexões</h1>
-      <p class="section-desc">Todos os vídeos organizados por módulo. Em breve: transcrições, resumos e esquemas das ideias.</p>
-
-      <!-- FILTERS -->
-      <div class="video-filters">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="modulo1">Módulo 1</button>
-        <button class="filter-btn" data-filter="modulo2">Módulo 2</button>
-        <button class="filter-btn" data-filter="modulo3">Módulo 3</button>
+      <p class="section-tag">Videoteca</p>
+      <h1 class="section-title">Vídeos</h1>
+      <p class="section-desc">As aulas gravadas pelo professor e as reflexões do canal no YouTube. Clique num vídeo para assistir aqui mesmo; nas aulas da Pequena História há também a página ilustrada e os slides.</p>
+      <div class="video-filters" role="group" aria-label="Filtrar por curso">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos <span class="filter-count">68</span></button>
+        <button type="button" class="filter-btn" data-filter="phgi" aria-pressed="false">Pequena História <span class="filter-count">17</span></button>
+        <button type="button" class="filter-btn" data-filter="hf" aria-pressed="false">História da Filosofia <span class="filter-count">38</span></button>
+        <button type="button" class="filter-btn" data-filter="gr" aria-pressed="false">Grandes Religiões <span class="filter-count">5</span></button>
+        <button type="button" class="filter-btn" data-filter="ref" aria-pressed="false">Reflexões <span class="filter-count">8</span></button>
       </div>
     </div>
   </header>
 
-  <!-- VIDEO GRID -->
-  <section class="section" style="padding-top: 40px;">
+  <section class="section section-videoteca" aria-labelledby="listaTitulo">
     <div class="container">
+      <h2 class="sr-only" id="listaTitulo">Lista de vídeos</h2>
+      <p class="sr-only" id="videoStatus" aria-live="polite"></p>
       <div class="video-library-grid" id="videoGrid">
-
-        <!-- MÓDULO 1 -->
-        <div class="video-library-card" data-module="modulo1" data-video="UxXt7lFk-IQ">
-          <div class="video-thumb">
-            <img src="https://img.youtube.com/vi/UxXt7lFk-IQ/hqdefault.jpg" alt="O Sagrado" loading="lazy">
-            <div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-            <span class="video-thumb-badge">M1 &bull; Aula 1</span>
-          </div>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/UxXt7lFk-IQ" data-video="UxXt7lFk-IQ" data-titulo="O Sagrado" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Sagrado (M1 · Aula 1)">
+            <img src="https://i.ytimg.com/vi/UxXt7lFk-IQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 1</span>
+          </a>
           <div class="video-library-body">
             <h3 class="video-library-title">O Sagrado</h3>
-            <p class="video-library-desc">O centro da religião</p>
-            <div class="video-extras">
-              <span class="video-extra-item coming-soon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                Transcrição — em breve
-              </span>
-              <span class="video-extra-item coming-soon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                Resumo — em breve
-              </span>
-              <span class="video-extra-item coming-soon">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                Esquema — em breve
-              </span>
-            </div>
+            <p class="video-library-desc">O centro da religião</p><div class="video-extras"><a href="aulas/m1-aula1-o-sagrado/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1CF9IXIpfnKZq03k_RJtLFO7mzp_7BEOm/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
           </div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo1" data-video="2Uk26VFMEoQ">
-          <div class="video-thumb">
-            <img src="https://img.youtube.com/vi/2Uk26VFMEoQ/hqdefault.jpg" alt="As Religiões" loading="lazy">
-            <div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-            <span class="video-thumb-badge">M1 &bull; Aula 2</span>
-          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/2Uk26VFMEoQ" data-video="2Uk26VFMEoQ" data-titulo="As Religiões" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: As Religiões (M1 · Aula 2)">
+            <img src="https://i.ytimg.com/vi/2Uk26VFMEoQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 2</span>
+          </a>
           <div class="video-library-body">
             <h3 class="video-library-title">As Religiões</h3>
-            <p class="video-library-desc">Resposta diante do Sagrado</p>
-            <div class="video-extras">
-              <span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span>
-              <span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span>
-              <span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span>
-            </div>
+            <p class="video-library-desc">Resposta diante do Sagrado</p><div class="video-extras"><a href="aulas/m1-aula2-as-religioes/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1Ond9dfd5y_K7DDVroxU68MCl0HRoKk5O/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
           </div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo1" data-video="Hnev4QXeUdQ">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/Hnev4QXeUdQ/hqdefault.jpg" alt="O Pecado" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M1 &bull; Aula 3</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">O Pecado</h3><p class="video-library-desc">O sofrimento humano</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo1" data-video="6PGfquY3PdI">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/6PGfquY3PdI/hqdefault.jpg" alt="A Morte" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M1 &bull; Aula 4</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Morte</h3><p class="video-library-desc">Ser ou não ser?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo1" data-video="P8R-DZeYzFY">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/P8R-DZeYzFY/hqdefault.jpg" alt="O Destino" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M1 &bull; Aula 5</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">O Destino</h3><p class="video-library-desc">Eu sou livre?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo1" data-video="VeVbXnG1p8g">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/VeVbXnG1p8g/hqdefault.jpg" alt="A Salvação" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M1 &bull; Aula 6</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Salvação</h3><p class="video-library-desc">A busca da felicidade</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <!-- MÓDULO 2 -->
-        <div class="video-library-card" data-module="modulo2" data-video="bintEGCRokY">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/bintEGCRokY/hqdefault.jpg" alt="A Ordem" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 1</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Ordem</h3><p class="video-library-desc">A ordem do universo</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo2" data-video="fN9LRUFdXpY">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/fN9LRUFdXpY/hqdefault.jpg" alt="As Formas" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 2</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">As Formas</h3><p class="video-library-desc">O que as coisas são?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo2" data-video="cisvy53X6ZY">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/cisvy53X6ZY/hqdefault.jpg" alt="A Matéria" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 3</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Matéria</h3><p class="video-library-desc">De que as coisas são feitas?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo2" data-video="-N2zRnOswGQ">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/-N2zRnOswGQ/hqdefault.jpg" alt="O Movimento" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 4</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">O Movimento</h3><p class="video-library-desc">A mudança das coisas</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo2" data-video="vzfrcalM4ok">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/vzfrcalM4ok/hqdefault.jpg" alt="As Causas" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 5</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">As Causas</h3><p class="video-library-desc">Por que as coisas acontecem?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo2" data-video="AGucL72L7fE">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/AGucL72L7fE/hqdefault.jpg" alt="O Ser" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M2 &bull; Aula 6</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">O Ser</h3><p class="video-library-desc">A questão fundamental</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <!-- MÓDULO 3 -->
-        <div class="video-library-card" data-module="modulo3" data-video="SThINqynOlk">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/SThINqynOlk/hqdefault.jpg" alt="A Vida" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M3 &bull; Aula 1</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Vida</h3><p class="video-library-desc">O que é estar vivo?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo3" data-video="j8ym9VlBYJs">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/j8ym9VlBYJs/hqdefault.jpg" alt="A Alma" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M3 &bull; Aula 2</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Alma</h3><p class="video-library-desc">O princípio vital</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo3" data-video="tVqa1Wxehmc">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/tVqa1Wxehmc/hqdefault.jpg" alt="O Corpo" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M3 &bull; Aula 3</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">O Corpo</h3><p class="video-library-desc">Matéria e forma humana</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo3" data-video="98NCOCxTVHs">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/98NCOCxTVHs/hqdefault.jpg" alt="A Pessoa" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M3 &bull; Aula 4</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Pessoa</h3><p class="video-library-desc">O que nos torna humanos?</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
-        <div class="video-library-card" data-module="modulo3" data-video="rFztfDXuuek">
-          <div class="video-thumb"><img src="https://img.youtube.com/vi/rFztfDXuuek/hqdefault.jpg" alt="A Sociedade" loading="lazy"><div class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><span class="video-thumb-badge">M3 &bull; Aula 5</span></div>
-          <div class="video-library-body"><h3 class="video-library-title">A Sociedade</h3><p class="video-library-desc">O ser humano em comunidade</p><div class="video-extras"><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Transcrição — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Resumo — em breve</span><span class="video-extra-item coming-soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg> Esquema — em breve</span></div></div>
-        </div>
-
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/Hnev4QXeUdQ" data-video="Hnev4QXeUdQ" data-titulo="O Pecado" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Pecado (M1 · Aula 3)">
+            <img src="https://i.ytimg.com/vi/Hnev4QXeUdQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 3</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Pecado</h3>
+            <p class="video-library-desc">O sofrimento humano</p><div class="video-extras"><a href="aulas/m1-aula3-o-pecado/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1QWnxUuhboVcw8054aVYMnoFYhrlXQCT7/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/6PGfquY3PdI" data-video="6PGfquY3PdI" data-titulo="A Morte" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Morte (M1 · Aula 4)">
+            <img src="https://i.ytimg.com/vi/6PGfquY3PdI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 4</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Morte</h3>
+            <p class="video-library-desc">Ser ou não ser?</p><div class="video-extras"><a href="aulas/m1-aula4-a-morte/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1aLASxethS7VJloHk2UJ5GLKsBYHT0fy5/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/P8R-DZeYzFY" data-video="P8R-DZeYzFY" data-titulo="O Destino" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Destino (M1 · Aula 5)">
+            <img src="https://i.ytimg.com/vi/P8R-DZeYzFY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 5</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Destino</h3>
+            <p class="video-library-desc">Eu sou livre?</p><div class="video-extras"><a href="aulas/m1-aula5-o-destino/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1tKbviJ7vhQT48pGxQQVZKtsIuBAjeyMF/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/VeVbXnG1p8g" data-video="VeVbXnG1p8g" data-titulo="A Salvação" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Salvação (M1 · Aula 6)">
+            <img src="https://i.ytimg.com/vi/VeVbXnG1p8g/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M1 · Aula 6</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Salvação</h3>
+            <p class="video-library-desc">A busca da felicidade</p><div class="video-extras"><a href="aulas/m1-aula6-a-salvacao/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1gbw4shO5nT0qjhSscb_q2f-2XoPJA0VM/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/bintEGCRokY" data-video="bintEGCRokY" data-titulo="A Ordem" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Ordem (M2 · Aula 1)">
+            <img src="https://i.ytimg.com/vi/bintEGCRokY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 1</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Ordem</h3>
+            <p class="video-library-desc">A ordem do universo</p><div class="video-extras"><a href="aulas/m2-aula1-a-ordem/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1NTZ1Yvk3yWgS_0qCFsJA5j0TOAJkOUcf/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/fN9LRUFdXpY" data-video="fN9LRUFdXpY" data-titulo="As Formas" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: As Formas (M2 · Aula 2)">
+            <img src="https://i.ytimg.com/vi/fN9LRUFdXpY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 2</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">As Formas</h3>
+            <p class="video-library-desc">O que as coisas são?</p><div class="video-extras"><a href="aulas/m2-aula2-as-formas/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/17icAQprsmQlwXSmvo3Z67qK2inVFvf70/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/cisvy53X6ZY" data-video="cisvy53X6ZY" data-titulo="A Matéria" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Matéria (M2 · Aula 3)">
+            <img src="https://i.ytimg.com/vi/cisvy53X6ZY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 3</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Matéria</h3>
+            <p class="video-library-desc">De que as coisas são feitas?</p><div class="video-extras"><a href="aulas/m2-aula3-a-materia/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/16XKo3Pr9AeFmtydmaYLJpx-9TDu3_djd/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/-N2zRnOswGQ" data-video="-N2zRnOswGQ" data-titulo="O Movimento" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Movimento (M2 · Aula 4)">
+            <img src="https://i.ytimg.com/vi/-N2zRnOswGQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 4</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Movimento</h3>
+            <p class="video-library-desc">A mudança das coisas</p><div class="video-extras"><a href="aulas/m2-aula4-o-movimento/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1V8kzlvXk2mL__ulpMhB1bnl9QmkbJ15j/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/vzfrcalM4ok" data-video="vzfrcalM4ok" data-titulo="As Causas" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: As Causas (M2 · Aula 5)">
+            <img src="https://i.ytimg.com/vi/vzfrcalM4ok/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 5</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">As Causas</h3>
+            <p class="video-library-desc">Por que as coisas acontecem?</p><div class="video-extras"><a href="aulas/m2-aula5-as-causas/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1KoHYkRDJHSXXduCD12kX0Drp5ISBGO8U/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/AGucL72L7fE" data-video="AGucL72L7fE" data-titulo="O Ser" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Ser (M2 · Aula 6)">
+            <img src="https://i.ytimg.com/vi/AGucL72L7fE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M2 · Aula 6</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Ser</h3>
+            <p class="video-library-desc">A questão fundamental</p><div class="video-extras"><a href="aulas/m2-aula6-o-ser/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1ioi5t2XiseFE1VxkOh_1ohBwQ6P4mef2/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/SThINqynOlk" data-video="SThINqynOlk" data-titulo="A Vida" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Vida (M3 · Aula 1)">
+            <img src="https://i.ytimg.com/vi/SThINqynOlk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M3 · Aula 1</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Vida</h3>
+            <p class="video-library-desc">O que é estar vivo?</p><div class="video-extras"><a href="aulas/m3-aula1-a-vida/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1m_dfaFKGmIkq4CKS6emvEwGzce06SCij/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/j8ym9VlBYJs" data-video="j8ym9VlBYJs" data-titulo="A Alma" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Alma (M3 · Aula 2)">
+            <img src="https://i.ytimg.com/vi/j8ym9VlBYJs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M3 · Aula 2</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Alma</h3>
+            <p class="video-library-desc">O princípio vital</p><div class="video-extras"><a href="aulas/m3-aula2-a-alma/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1DHgvbRsN1s5mwlB72ymjtN4IrNkt1543/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/tVqa1Wxehmc" data-video="tVqa1Wxehmc" data-titulo="O Corpo" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: O Corpo (M3 · Aula 3)">
+            <img src="https://i.ytimg.com/vi/tVqa1Wxehmc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M3 · Aula 3</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Corpo</h3>
+            <p class="video-library-desc">Matéria e forma humana</p><div class="video-extras"><a href="aulas/m3-aula3-o-corpo/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/16lgLVhHrVeEzf0ScXtbfwukz1Yeo81GU/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/98NCOCxTVHs" data-video="98NCOCxTVHs" data-titulo="A Pessoa" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Pessoa (M3 · Aula 4)">
+            <img src="https://i.ytimg.com/vi/98NCOCxTVHs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M3 · Aula 4</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Pessoa</h3>
+            <p class="video-library-desc">O que nos torna humanos?</p><div class="video-extras"><a href="aulas/m3-aula4-a-pessoa/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1UF_FJpLxuxmtzRkFn1rYkbWEa2LNlhF7/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="phgi">
+          <a class="video-thumb" href="https://youtu.be/rFztfDXuuek" data-video="rFztfDXuuek" data-titulo="A Sociedade" data-grupo="Pequena História das Grandes Ideias" target="_blank" rel="noopener" aria-label="Assistir: A Sociedade (M3 · Aula 5)">
+            <img src="https://i.ytimg.com/vi/rFztfDXuuek/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">M3 · Aula 5</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Sociedade</h3>
+            <p class="video-library-desc">O ser humano em comunidade</p><div class="video-extras"><a href="aulas/m3-aula5-a-sociedade/" class="lesson-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg> Ler a aula</a><a href="https://drive.google.com/file/d/1GNqov_uyBmO-SzV39HZzmrxWyicNDyBY/view" class="lesson-link" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Slides (PDF)</a></div>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/VDmL97qcNsg" data-video="VDmL97qcNsg" data-titulo="O que é Filosofia?" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: O que é Filosofia? (HF · Aula 1)">
+            <img src="https://i.ytimg.com/vi/VDmL97qcNsg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 1</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O que é Filosofia?</h3>
+            <p class="video-library-desc">Aula de abertura do curso</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/KQE4rcsBISg" data-video="KQE4rcsBISg" data-titulo="Os Pré-socráticos" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Os Pré-socráticos (HF · Aula 2)">
+            <img src="https://i.ytimg.com/vi/KQE4rcsBISg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 2</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Os Pré-socráticos</h3>
+            <p class="video-library-desc">Os primeiros filósofos</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/7f1bRh3A2JA" data-video="7f1bRh3A2JA" data-titulo="Sócrates" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Sócrates (HF · Aula 3)">
+            <img src="https://i.ytimg.com/vi/7f1bRh3A2JA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 3</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Sócrates</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/vuT3t_MXpd4" data-video="vuT3t_MXpd4" data-titulo="Platão (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Platão (parte I) (HF · Aula 4)">
+            <img src="https://i.ytimg.com/vi/vuT3t_MXpd4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 4</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Platão (parte I)</h3>
+            <p class="video-library-desc">Aula de Marcelo Consentino</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/GD1YPzBSRe4" data-video="GD1YPzBSRe4" data-titulo="Platão (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Platão (parte II) (HF · Aula 5)">
+            <img src="https://i.ytimg.com/vi/GD1YPzBSRe4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 5</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Platão (parte II)</h3>
+            <p class="video-library-desc">Aula de Marcelo Consentino</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/9foXl7mtlVg" data-video="9foXl7mtlVg" data-titulo="Platão (parte III)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Platão (parte III) (HF · Aula 6)">
+            <img src="https://i.ytimg.com/vi/9foXl7mtlVg/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 6</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Platão (parte III)</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/unRHVuE1xQQ" data-video="unRHVuE1xQQ" data-titulo="Platão (parte IV)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Platão (parte IV) (HF · Aula 7)">
+            <img src="https://i.ytimg.com/vi/unRHVuE1xQQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 7</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Platão (parte IV)</h3>
+            <p class="video-library-desc">Aula de Marcelo Consentino</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/6M5pjuqyCQE" data-video="6M5pjuqyCQE" data-titulo="Introdução à Ética Aristotélica" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Introdução à Ética Aristotélica (HF · Aula 8)">
+            <img src="https://i.ytimg.com/vi/6M5pjuqyCQE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 8</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Introdução à Ética Aristotélica</h3>
+            <p class="video-library-desc">Aula de Marcus Boeira</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/kUCNTk82XwA" data-video="kUCNTk82XwA" data-titulo="Antropologia Aristotélica (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Antropologia Aristotélica (parte I) (HF · Aula 9)">
+            <img src="https://i.ytimg.com/vi/kUCNTk82XwA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 9</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Antropologia Aristotélica (parte I)</h3>
+            <p class="video-library-desc">A visão de homem em Aristóteles</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/FKtIuHtCUE8" data-video="FKtIuHtCUE8" data-titulo="Antropologia Aristotélica (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Antropologia Aristotélica (parte II) (HF · Aula 10)">
+            <img src="https://i.ytimg.com/vi/FKtIuHtCUE8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 10</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Antropologia Aristotélica (parte II)</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/Pa1jVmuzyyM" data-video="Pa1jVmuzyyM" data-titulo="O Conceito de Pessoa e as Primeiras Heresias Cristãs" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: O Conceito de Pessoa e as Primeiras Heresias Cristãs (HF · Aula 11)">
+            <img src="https://i.ytimg.com/vi/Pa1jVmuzyyM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 11</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Conceito de Pessoa e as Primeiras Heresias Cristãs</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/DbRrjdxdOLY" data-video="DbRrjdxdOLY" data-titulo="Santo Agostinho" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Santo Agostinho (HF · Aula 12)">
+            <img src="https://i.ytimg.com/vi/DbRrjdxdOLY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 12</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Santo Agostinho</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/wZsXZlysPEY" data-video="wZsXZlysPEY" data-titulo="A Metafísica de São Tomás de Aquino" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: A Metafísica de São Tomás de Aquino (HF · Aula 13)">
+            <img src="https://i.ytimg.com/vi/wZsXZlysPEY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 13</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Metafísica de São Tomás de Aquino</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/wMXW64yGvFY" data-video="wMXW64yGvFY" data-titulo="São Tomás de Aquino e as Cinco Vias" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: São Tomás de Aquino e as Cinco Vias (HF · Aula 14)">
+            <img src="https://i.ytimg.com/vi/wMXW64yGvFY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 14</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">São Tomás de Aquino e as Cinco Vias</h3>
+            <p class="video-library-desc">As provas da existência de Deus</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/hMbMOhBDuOw" data-video="hMbMOhBDuOw" data-titulo="Fundamentos da Moral Tomista (parte I)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Fundamentos da Moral Tomista (parte I) (HF · Aula 15)">
+            <img src="https://i.ytimg.com/vi/hMbMOhBDuOw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 15</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Fundamentos da Moral Tomista (parte I)</h3>
+            <p class="video-library-desc">A ética de São Tomás</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/a3PMQ8aEqf4" data-video="a3PMQ8aEqf4" data-titulo="Fundamentos da Moral Tomista (parte II)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Fundamentos da Moral Tomista (parte II) (HF · Aula 16)">
+            <img src="https://i.ytimg.com/vi/a3PMQ8aEqf4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 16</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Fundamentos da Moral Tomista (parte II)</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/AqQtqBcb1os" data-video="AqQtqBcb1os" data-titulo="O Nominalismo" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: O Nominalismo (HF · Aula 17)">
+            <img src="https://i.ytimg.com/vi/AqQtqBcb1os/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 17</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">O Nominalismo</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/nhraHXdXzh0" data-video="nhraHXdXzh0" data-titulo="São Tomás de Aquino: Antropologia" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: São Tomás de Aquino: Antropologia (HF · Aula 18)">
+            <img src="https://i.ytimg.com/vi/nhraHXdXzh0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 18</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">São Tomás de Aquino: Antropologia</h3>
+            <p class="video-library-desc">A visão tomista do homem</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/kMyxRnuUV9o" data-video="kMyxRnuUV9o" data-titulo="Descartes e a Dúvida Metódica" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Descartes e a Dúvida Metódica (HF · Aula 19)">
+            <img src="https://i.ytimg.com/vi/kMyxRnuUV9o/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 19</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Descartes e a Dúvida Metódica</h3>
+            <p class="video-library-desc">O racionalismo cartesiano</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/IjyN-b6Z84A" data-video="IjyN-b6Z84A" data-titulo="Francis Bacon e o Método Científico" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Francis Bacon e o Método Científico (HF · Aula 20)">
+            <img src="https://i.ytimg.com/vi/IjyN-b6Z84A/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 20</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Francis Bacon e o Método Científico</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/MpllUngZZXQ" data-video="MpllUngZZXQ" data-titulo="Espinoza" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Espinoza (HF · Aula 21)">
+            <img src="https://i.ytimg.com/vi/MpllUngZZXQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 21</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Espinoza</h3>
+            <p class="video-library-desc"><i>Deus sive Natura</i></p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/GK575P79cZM" data-video="GK575P79cZM" data-titulo="Hobbes e o Contrato Social" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Hobbes e o Contrato Social (HF · Aula 22)">
+            <img src="https://i.ytimg.com/vi/GK575P79cZM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 22</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Hobbes e o Contrato Social</h3>
+            <p class="video-library-desc">Filosofia política moderna</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/2sSK88BqFvI" data-video="2sSK88BqFvI" data-titulo="Leibniz" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Leibniz (HF · Aula 23)">
+            <img src="https://i.ytimg.com/vi/2sSK88BqFvI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 23</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Leibniz</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/OkDS2t2i_e4" data-video="OkDS2t2i_e4" data-titulo="David Hume e o Empirismo" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: David Hume e o Empirismo (HF · Aula 24)">
+            <img src="https://i.ytimg.com/vi/OkDS2t2i_e4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 24</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">David Hume e o Empirismo</h3>
+            <p class="video-library-desc">O ceticismo humeano</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/EazTKOMyXW4" data-video="EazTKOMyXW4" data-titulo="Newton" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Newton (HF · Aula 25)">
+            <img src="https://i.ytimg.com/vi/EazTKOMyXW4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 25</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Newton</h3>
+            <p class="video-library-desc">Ciência e filosofia natural</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/EqGepw832P4" data-video="EqGepw832P4" data-titulo="Kant I" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Kant I (HF · Aula 26)">
+            <img src="https://i.ytimg.com/vi/EqGepw832P4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 26</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Kant I</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/fnb_gF1UX-M" data-video="fnb_gF1UX-M" data-titulo="Kant II" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Kant II (HF · Aula 27)">
+            <img src="https://i.ytimg.com/vi/fnb_gF1UX-M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 27</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Kant II</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/pU58FTea_jI" data-video="pU58FTea_jI" data-titulo="Idealismo Alemão" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Idealismo Alemão (HF · Aula 28)">
+            <img src="https://i.ytimg.com/vi/pU58FTea_jI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 28</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Idealismo Alemão</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/KCThDSiJHr8" data-video="KCThDSiJHr8" data-titulo="Marx" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Marx (HF · Aula 29)">
+            <img src="https://i.ytimg.com/vi/KCThDSiJHr8/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 29</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Marx</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/XHUiSGO6UsE" data-video="XHUiSGO6UsE" data-titulo="Kierkegaard I" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Kierkegaard I (HF · Aula 30)">
+            <img src="https://i.ytimg.com/vi/XHUiSGO6UsE/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 30</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Kierkegaard I</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/bte44zs5yBc" data-video="bte44zs5yBc" data-titulo="Kierkegaard II" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Kierkegaard II (HF · Aula 31)">
+            <img src="https://i.ytimg.com/vi/bte44zs5yBc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 31</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Kierkegaard II</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/VLj4AMjIZAI" data-video="VLj4AMjIZAI" data-titulo="Nietzsche (parte 1)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Nietzsche (parte 1) (HF · Aula 32)">
+            <img src="https://i.ytimg.com/vi/VLj4AMjIZAI/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 32</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Nietzsche (parte 1)</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/mXTRWp5PeM4" data-video="mXTRWp5PeM4" data-titulo="Nietzsche (parte 2)" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Nietzsche (parte 2) (HF · Aula 32)">
+            <img src="https://i.ytimg.com/vi/mXTRWp5PeM4/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 32</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Nietzsche (parte 2)</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/JXFuyrIgg0g" data-video="JXFuyrIgg0g" data-titulo="Tendências Filosóficas do Final do Século XIX" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Tendências Filosóficas do Final do Século XIX (HF · Aula 33)">
+            <img src="https://i.ytimg.com/vi/JXFuyrIgg0g/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 33</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Tendências Filosóficas do Final do Século XIX</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/9ul44u79I8k" data-video="9ul44u79I8k" data-titulo="Escola de Frankfurt" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Escola de Frankfurt (HF · Aula 34)">
+            <img src="https://i.ytimg.com/vi/9ul44u79I8k/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 34</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Escola de Frankfurt</h3>
+            <p class="video-library-desc">Teoria crítica</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/aUqhbVRGkJA" data-video="aUqhbVRGkJA" data-titulo="Personalismo I" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Personalismo I (HF · Aula 35)">
+            <img src="https://i.ytimg.com/vi/aUqhbVRGkJA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 35</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Personalismo I</h3>
+            <p class="video-library-desc">A filosofia da pessoa</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/xudHtt8k4yA" data-video="xudHtt8k4yA" data-titulo="Personalismo II" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Personalismo II (HF · Aula 36)">
+            <img src="https://i.ytimg.com/vi/xudHtt8k4yA/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Aula 36</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Personalismo II</h3>
+            <p class="video-library-desc">A última aula do curso</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="hf">
+          <a class="video-thumb" href="https://youtu.be/ChwPQm5oCYw" data-video="ChwPQm5oCYw" data-titulo="Niilismos" data-grupo="História da Filosofia" target="_blank" rel="noopener" aria-label="Assistir: Niilismos (HF · Avulsa)">
+            <img src="https://i.ytimg.com/vi/ChwPQm5oCYw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">HF · Avulsa</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Niilismos</h3>
+            <p class="video-library-desc">Aula avulsa, publicada em 2017, fora do curso de 2013–2015</p>
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="gr">
+          <a class="video-thumb" href="https://youtu.be/eH6xL-CRkac" data-video="eH6xL-CRkac" data-titulo="Panteísmo I" data-grupo="As Grandes Religiões" target="_blank" rel="noopener" aria-label="Assistir: Panteísmo I (Religiões · Aula 1)">
+            <img src="https://i.ytimg.com/vi/eH6xL-CRkac/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Religiões · Aula 1</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Panteísmo I</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="gr">
+          <a class="video-thumb" href="https://youtu.be/QtKoIMqTeoY" data-video="QtKoIMqTeoY" data-titulo="Panteísmo II" data-grupo="As Grandes Religiões" target="_blank" rel="noopener" aria-label="Assistir: Panteísmo II (Religiões · Aula 2)">
+            <img src="https://i.ytimg.com/vi/QtKoIMqTeoY/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Religiões · Aula 2</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Panteísmo II</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="gr">
+          <a class="video-thumb" href="https://youtu.be/aWcnZWFT4sw" data-video="aWcnZWFT4sw" data-titulo="A Revolução Monoteísta" data-grupo="As Grandes Religiões" target="_blank" rel="noopener" aria-label="Assistir: A Revolução Monoteísta (Religiões · Aula 3)">
+            <img src="https://i.ytimg.com/vi/aWcnZWFT4sw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Religiões · Aula 3</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A Revolução Monoteísta</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="gr">
+          <a class="video-thumb" href="https://youtu.be/i9PVlwL480I" data-video="i9PVlwL480I" data-titulo="Cristianismo" data-grupo="As Grandes Religiões" target="_blank" rel="noopener" aria-label="Assistir: Cristianismo (Religiões · Aula 4)">
+            <img src="https://i.ytimg.com/vi/i9PVlwL480I/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Religiões · Aula 4</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Cristianismo</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="gr">
+          <a class="video-thumb" href="https://youtu.be/uC3Qxhq-EeM" data-video="uC3Qxhq-EeM" data-titulo="Islamismo" data-grupo="As Grandes Religiões" target="_blank" rel="noopener" aria-label="Assistir: Islamismo (Religiões · Aula 5)">
+            <img src="https://i.ytimg.com/vi/uC3Qxhq-EeM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Religiões · Aula 5</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Islamismo</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/Kb3Dejv5Vxk" data-video="Kb3Dejv5Vxk" data-titulo="A leitura e a necessidade de lentidão em nossas vidas" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: A leitura e a necessidade de lentidão em nossas vidas (Reflexões)">
+            <img src="https://i.ytimg.com/vi/Kb3Dejv5Vxk/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A leitura e a necessidade de lentidão em nossas vidas</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/c6iF5l0Rd0M" data-video="c6iF5l0Rd0M" data-titulo="A fé só faz sentido para os menos inteligentes?" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: A fé só faz sentido para os menos inteligentes? (Reflexões)">
+            <img src="https://i.ytimg.com/vi/c6iF5l0Rd0M/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A fé só faz sentido para os menos inteligentes?</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/f9irfnqNHrQ" data-video="f9irfnqNHrQ" data-titulo="Aprendendo a olhar a vida mais profundamente" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: Aprendendo a olhar a vida mais profundamente (Reflexões)">
+            <img src="https://i.ytimg.com/vi/f9irfnqNHrQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Aprendendo a olhar a vida mais profundamente</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/xJUec0F1AJs" data-video="xJUec0F1AJs" data-titulo="Afinal, o que é a felicidade?" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: Afinal, o que é a felicidade? (Reflexões)">
+            <img src="https://i.ytimg.com/vi/xJUec0F1AJs/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Afinal, o que é a felicidade?</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/oHgFmVA3GoU" data-video="oHgFmVA3GoU" data-titulo="Por que não podemos fugir do sofrimento?" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: Por que não podemos fugir do sofrimento? (Reflexões)">
+            <img src="https://i.ytimg.com/vi/oHgFmVA3GoU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Por que não podemos fugir do sofrimento?</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/FUMzpWtGQtM" data-video="FUMzpWtGQtM" data-titulo="Minha experiência com a virtude da paciência" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: Minha experiência com a virtude da paciência (Reflexões)">
+            <img src="https://i.ytimg.com/vi/FUMzpWtGQtM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">Minha experiência com a virtude da paciência</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/lvXDtsU03kw" data-video="lvXDtsU03kw" data-titulo="A virtude não vai te levar ao sucesso" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: A virtude não vai te levar ao sucesso (Reflexões)">
+            <img src="https://i.ytimg.com/vi/lvXDtsU03kw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A virtude não vai te levar ao sucesso</h3>
+            
+          </div>
+        </article>
+        <article class="video-library-card" data-grupo-filtro="ref">
+          <a class="video-thumb" href="https://youtu.be/R4ht7grT41E" data-video="R4ht7grT41E" data-titulo="A falência do amor nos tempos modernos" data-grupo="Reflexões" target="_blank" rel="noopener" aria-label="Assistir: A falência do amor nos tempos modernos (Reflexões)">
+            <img src="https://i.ytimg.com/vi/R4ht7grT41E/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
+            <span class="video-play"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="video-thumb-badge">Reflexões</span>
+          </a>
+          <div class="video-library-body">
+            <h3 class="video-library-title">A falência do amor nos tempos modernos</h3>
+            
+          </div>
+        </article>
       </div>
+      <p class="videoteca-nota">Playlists no YouTube: <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFicekzGvT8c0imFDAtof3bUv" target="_blank" rel="noopener">Pequena História</a> · <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFid17GxrePYsJz31DU7bHPEr" target="_blank" rel="noopener">História da Filosofia</a> · <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFifLkJ0PCI2yp8CcELaZxnEJ" target="_blank" rel="noopener">Grandes Religiões</a> · <a href="https://www.youtube.com/playlist?list=PL9ymgSAPJFid_QCVSQNlx8LiGa-gIPNEx" target="_blank" rel="noopener">Reflexões</a> · <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener">canal completo</a>.</p>
     </div>
   </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
-      <div class="footer-bottom">
-        <p>&copy; 2025 Prof. Henrique Elfes. Todos os direitos reservados.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-text">Prof. Henrique Elfes</span></div>
+          <p class="footer-tagline">1958–2026 · Filosofia, arte e as grandes ideias</p>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-heading">Aulas</h2>
+          <a href="curso.html">Pequena História das Grandes Ideias</a>
+          <a href="historia-filosofia.html">História da Filosofia</a>
+          <a href="religioes.html">As Grandes Religiões</a>
+        </div>
+        <div class="footer-links">
+          <h2 class="footer-heading">Acervo</h2>
+          <a href="sobre.html">Sobre o professor</a>
+          <a href="acervo.html">Linha do tempo e catálogo</a>
+          <a href="contribuir.html">Enviar materiais</a>
+          <a href="https://www.youtube.com/channel/UCkEqmUvgwUVwv98TrLrwAaA" target="_blank" rel="noopener">Canal no YouTube</a>
+        </div>
       </div>
+      <div class="footer-bottom"><p>Site mantido em memória do Prof. Henrique Elfes (1958–2026).</p></div>
     </div>
   </footer>
 
-  <!-- PEEK MODAL -->
   <div class="peek-overlay" id="peekOverlay"></div>
-  <aside class="peek-modal" id="peekModal">
+  <aside class="peek-modal" id="peekModal" role="dialog" aria-modal="true" aria-labelledby="peekTitle" aria-hidden="true" inert>
     <div class="peek-header">
       <div class="peek-header-info">
-        <h2 class="peek-title" id="peekTitle"></h2>
+        <span class="peek-module-badge" id="peekModuleBadge"></span>
+        <h2 class="peek-title" id="peekTitle">Vídeo</h2>
       </div>
       <div class="peek-header-actions">
-        <a href="#" target="_blank" rel="noopener" class="peek-external-link" id="peekYoutubeLink" title="Abrir no YouTube">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="peek-external-link" id="peekYoutubeLink" aria-label="Abrir no YouTube" title="Abrir no YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
         </a>
-        <button class="peek-close" id="peekClose" aria-label="Fechar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <button type="button" class="peek-close" id="peekClose" aria-label="Fechar vídeo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
     <div class="peek-body">
-      <div class="peek-section">
-        <div class="peek-video-container">
-          <iframe id="peekVideo" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-      </div>
+      <div class="peek-video-container" id="peekPlayer"></div>
     </div>
   </aside>
-
   <script src="js/script.js"></script>
 </body>
 </html>

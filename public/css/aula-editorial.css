@@ -642,3 +642,81 @@ img { max-width: 100%; height: auto; display: block; }
   .video-wrapper { border-radius: 0; }
   .video-section { padding: 24px 0; }
 }
+
+/* ===== NAVEGAÇÃO DO SITE NAS AULAS (auditoria 09/2026) ===== */
+.aula-topbar {
+  position: relative; z-index: 60;
+  background: rgba(15, 15, 26, 0.96); border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-ui); font-size: 13px;
+}
+.aula-topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 10px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px;
+}
+.aula-topbar a { color: var(--color-text); }
+.aula-topbar a:hover, .aula-topbar a:focus-visible { color: var(--color-gold); }
+.aula-topbar .aula-trilha { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--color-text-dim); }
+.aula-topbar .aula-trilha span[aria-hidden] { opacity: 0.5; }
+.aula-topbar .aula-links { display: flex; gap: 18px; font-weight: 600; letter-spacing: 0.04em; }
+
+.aula-pager {
+  max-width: 1000px; margin: 0 auto; padding: 48px 24px 72px;
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch;
+  font-family: var(--font-ui);
+}
+.aula-pager a {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 20px;
+  border: 1px solid var(--color-border); border-radius: 10px; color: var(--color-text);
+}
+.aula-pager a:hover, .aula-pager a:focus-visible { border-color: var(--color-gold); color: var(--color-gold); }
+.aula-pager small { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-dim); }
+.aula-pager .pager-next { text-align: right; }
+.aula-pager .pager-curso { justify-content: center; text-align: center; }
+.aula-pager .pager-vazio { visibility: hidden; }
+@media (max-width: 720px) { .aula-pager { grid-template-columns: 1fr; } .aula-pager .pager-next { text-align: left; } }
+
+/* ===== NOTA DO EDITOR ===== */
+.nota-editor {
+  margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--color-gold-dim);
+  background: rgba(201, 168, 76, 0.06); border-radius: 0 8px 8px 0;
+  font-family: var(--font-ui); font-size: 14px; line-height: 1.55; color: var(--color-text-dim);
+}
+.nota-editor::before {
+  content: 'Nota do editor'; display: block; margin-bottom: 4px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold);
+}
+
+/* ===== VÍDEO QUE SÓ CARREGA NO CLIQUE ===== */
+.yt-lite {
+  position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer;
+  background: #000 center / cover no-repeat;
+}
+.yt-lite::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; margin: -25px 0 0 -36px;
+  border-radius: 14px; background: rgba(201, 32, 32, 0.92)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 30px no-repeat;
+  transition: transform 0.2s;
+}
+.yt-lite:hover::after, .yt-lite:focus-visible::after { transform: scale(1.08); }
+.yt-lite:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+.yt-lite span { position: absolute; left: 16px; bottom: 14px; right: 16px; text-align: left; color: #fff; font: 600 15px var(--font-ui); text-shadow: 0 1px 8px rgba(0,0,0,0.8); }
+
+.zoomable:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .diagram-section .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* margem lateral do herói no celular (o .container.hero-content zerava o padding lateral) */
+@media (max-width: 767px) {
+  .hero-content { padding: 0 16px 64px; }
+}
+
+/* barra compacta no celular: só "Módulo · Aula" + links */
+@media (max-width: 600px) {
+  .aula-topbar-inner { padding: 8px 16px; flex-wrap: nowrap; }
+  .aula-topbar .aula-trilha > a, .aula-topbar .aula-trilha > span[aria-hidden] { display: none; }
+  .aula-topbar .aula-trilha { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .aula-topbar .aula-links { gap: 12px; flex-shrink: 0; font-size: 12px; }
+}

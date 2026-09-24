@@ -1,6 +1,8 @@
 /* ============================================
    Diagram Renderer — Prof. Henrique Elfes
-   Builds diagram HTML from structured AULAS_DATA
+   Monta a página aula.html a partir de AULAS_DATA
+   (js/aulas-data.js): topo, vídeo, diagramas e
+   navegação entre aulas.
    ============================================ */
 
 const DiagramRenderer = (function () {
@@ -14,15 +16,23 @@ const DiagramRenderer = (function () {
   const SVG_CONVERGE = '<svg width="24" height="40" viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 0 L12 20 L20 0" stroke-dasharray="4 3" opacity="0.3"/><path d="M12 20 L12 40"/><path d="M8 34 L12 40 L16 34"/></svg>';
 
   // ── Renderer: Concentric Circles ──────────────────────────
+  // Os tamanhos dos anéis (size) são relativos ao maior: a esfera ocupa
+  // até esse tamanho em px e encolhe com a tela (CSS: .cosmo-sphere).
 
   function concentricCircles(data) {
+    var maxSize = 0;
+    for (var k = 0; k < data.rings.length; k++) {
+      if (data.rings[k].size > maxSize) maxSize = data.rings[k].size;
+    }
+
     var ringsHtml = '';
     for (var i = 0; i < data.rings.length; i++) {
       var r = data.rings[i];
       var isCenter = i === data.rings.length - 1;
       var ringClass = isCenter ? 'cosmo-ring cosmo-ring--center' : 'cosmo-ring';
+      var pct = (r.size / maxSize * 100).toFixed(2) + '%';
 
-      var style = 'width:' + r.size + 'px;height:' + r.size + 'px;' +
+      var style = 'width:' + pct + ';height:' + pct + ';' +
         'background:' + r.bg + ';' +
         'border-color:' + r.borderColor + ';' +
         'z-index:' + (r.zIndex || 1) + ';';
@@ -34,18 +44,13 @@ const DiagramRenderer = (function () {
         style += 'box-shadow:' + r.glow + ';';
       }
 
-      var labelStyle = '';
-      if (r.labelPosition === 'top') {
-        labelStyle = 'top:-28px;';
-      } else if (r.labelPosition === 'bottom') {
-        labelStyle = 'bottom:-28px;';
-      }
-      if (r.labelColor) {
-        labelStyle += 'color:' + r.labelColor + ';';
-      }
+      var labelClass = 'cosmo-ring-label';
+      if (r.labelPosition === 'top') labelClass += ' cosmo-ring-label--top';
+      else if (r.labelPosition === 'bottom') labelClass += ' cosmo-ring-label--bottom';
+      var labelStyle = r.labelColor ? ' style="color:' + r.labelColor + ';"' : '';
 
       ringsHtml += '<div class="' + ringClass + '" style="' + style + '">' +
-        '<span class="cosmo-ring-label" style="' + labelStyle + '">' + r.label + '</span>' +
+        '<span class="' + labelClass + '"' + labelStyle + '>' + r.label + '</span>' +
         '</div>';
     }
 
@@ -56,23 +61,18 @@ const DiagramRenderer = (function () {
       if (l.shadow) {
         dotStyle += 'box-shadow:' + l.shadow + ';';
       }
-      legendHtml += '<div class="cosmo-legend-item">' +
-        '<div class="cosmo-legend-dot" style="' + dotStyle + '"></div>' +
+      legendHtml += '<li class="cosmo-legend-item">' +
+        '<div class="cosmo-legend-dot" style="' + dotStyle + '" aria-hidden="true"></div>' +
         '<div>' +
           '<div class="cosmo-legend-title">' + l.title + '</div>' +
           '<div class="cosmo-legend-desc">' + l.desc + '</div>' +
         '</div>' +
-      '</div>';
-    }
-
-    var maxSize = 0;
-    for (var k = 0; k < data.rings.length; k++) {
-      if (data.rings[k].size > maxSize) maxSize = data.rings[k].size;
+      '</li>';
     }
 
     return '<div class="cosmo-container reveal">' +
-      '<div class="cosmo-sphere" style="width:' + maxSize + 'px;height:' + maxSize + 'px;">' + ringsHtml + '</div>' +
-      '<div class="cosmo-legend">' + legendHtml + '</div>' +
+      '<div class="cosmo-sphere" style="max-width:' + maxSize + 'px;" aria-hidden="true">' + ringsHtml + '</div>' +
+      '<ul class="cosmo-legend">' + legendHtml + '</ul>' +
     '</div>';
   }
 
@@ -86,8 +86,8 @@ const DiagramRenderer = (function () {
       var iconBgStyle = c.iconBg ? 'background:' + c.iconBg + ';' : '';
 
       html += '<div class="condition-card" style="' + cardStyle + '">' +
-        '<div style="position:absolute;top:0;left:0;right:0;height:3px;background:' + (c.accentColor || 'transparent') + ';"></div>' +
-        '<div class="condition-icon" style="' + iconBgStyle + '">' + c.icon + '</div>' +
+        '<div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:3px;background:' + (c.accentColor || 'transparent') + ';"></div>' +
+        '<div class="condition-icon" style="' + iconBgStyle + '" aria-hidden="true">' + c.icon + '</div>' +
         '<h3>' + c.title + '</h3>' +
         '<p>' + c.text + '</p>';
 
@@ -128,7 +128,7 @@ const DiagramRenderer = (function () {
         'border:2px solid ' + n.borderColor + ';';
 
       nodesHtml += '<div class="cycle-node" style="' + nodeStyle + '">' +
-        '<span class="cycle-node-icon">' + n.icon + '</span>' +
+        '<span class="cycle-node-icon" aria-hidden="true">' + n.icon + '</span>' +
         '<span>' + n.label + '</span>' +
       '</div>';
     }
@@ -139,7 +139,7 @@ const DiagramRenderer = (function () {
     }
 
     return '<div class="cycle-visual reveal">' +
-      '<div class="cycle-diagram">' +
+      '<div class="cycle-diagram" role="img" aria-label="Ciclo: ' + labelsOf(data.nodes) + '">' +
         '<div class="cycle-orbit"></div>' +
         '<div class="cycle-path"></div>' +
         '<div class="cycle-center">' +
@@ -150,6 +150,7 @@ const DiagramRenderer = (function () {
       '</div>' +
       '<div class="cycle-names">' +
         '<h3 class="cycle-names-title">' + data.namesTitle + '</h3>' +
+        (data.namesIntro ? '<p class="cycle-names-intro">' + data.namesIntro + '</p>' : '') +
         '<div>' + tagsHtml + '</div>' +
         '<div class="cycle-summary">' + data.summary + '</div>' +
       '</div>' +
@@ -165,7 +166,7 @@ const DiagramRenderer = (function () {
       for (var i = 0; i < panel.items.length; i++) {
         var itemText = typeof panel.items[i] === 'string' ? panel.items[i] : panel.items[i].html || '';
         items += '<li>' +
-          '<span class="block-list-icon ' + iconClass + '">' + svgIcon + '</span>' +
+          '<span class="block-list-icon ' + iconClass + '" aria-hidden="true">' + svgIcon + '</span>' +
           '<span>' + itemText + '</span>' +
         '</li>';
       }
@@ -177,7 +178,7 @@ const DiagramRenderer = (function () {
 
     return '<div class="block-grid reveal">' +
       renderPanel(data.left, 'icon-block', SVG_X) +
-      '<div class="block-vs"><div class="block-vs-circle">vs</div></div>' +
+      '<div class="block-vs" aria-hidden="true"><div class="block-vs-circle">×</div></div>' +
       renderPanel(data.right, 'icon-check', SVG_CHECK) +
     '</div>';
   }
@@ -195,7 +196,7 @@ const DiagramRenderer = (function () {
           '<h4>' + t.title + '</h4>' +
           '<p>' + t.text + '</p>' +
         '</div>' +
-        '<div class="timeline-dot"></div>' +
+        '<div class="timeline-dot" aria-hidden="true"></div>' +
       '</div>';
     }
     html += '</div>';
@@ -207,7 +208,7 @@ const DiagramRenderer = (function () {
   function comparisonTable(data) {
     var headerHtml = '<tr>';
     for (var c = 0; c < data.columns.length; c++) {
-      headerHtml += '<th>' + data.columns[c] + '</th>';
+      headerHtml += '<th scope="col">' + data.columns[c] + '</th>';
     }
     headerHtml += '</tr>';
 
@@ -215,15 +216,16 @@ const DiagramRenderer = (function () {
     for (var r = 0; r < data.rows.length; r++) {
       bodyHtml += '<tr>';
       for (var d = 0; d < data.rows[r].length; d++) {
-        bodyHtml += '<td>' + data.rows[r][d] + '</td>';
+        bodyHtml += d === 0 ? '<th scope="row">' + data.rows[r][d] + '</th>' :
+          '<td data-coluna="' + escapeHtml(data.columns[d] || '') + '">' + data.rows[r][d] + '</td>';
       }
       bodyHtml += '</tr>';
     }
 
-    var html = '<table class="compare-table reveal">' +
+    var html = '<div class="compare-table-wrap reveal"><table class="compare-table">' +
       '<thead>' + headerHtml + '</thead>' +
       '<tbody>' + bodyHtml + '</tbody>' +
-    '</table>';
+    '</table></div>';
 
     if (data.subDiagram && data.subDiagram.type === 'causeCards') {
       html += causeCards(data.subDiagram);
@@ -235,15 +237,16 @@ const DiagramRenderer = (function () {
   // ── Renderer: Cause Cards ─────────────────────────────────
 
   function causeCards(data) {
-    var html = '<div class="causes-grid reveal">';
+    var html = data.intro ? '<p class="causes-intro reveal">' + data.intro + '</p>' : '';
+    html += '<div class="causes-grid reveal">';
     for (var i = 0; i < data.cards.length; i++) {
       var c = data.cards[i];
       html += '<div class="cause-card">' +
-        '<div class="cause-number">' + c.number + '</div>' +
+        '<div class="cause-number" aria-hidden="true">' + c.number + '</div>' +
         '<div class="cause-name">' + c.name + '</div>' +
         '<div class="cause-question">' + c.question + '</div>' +
-        '<div class="cause-desc">' + c.desc + '</div>' +
-        '<span class="cause-owner ' + c.ownerClass + '">' + c.owner + '</span>' +
+        (c.desc ? '<div class="cause-desc">' + c.desc + '</div>' : '') +
+        (c.owner ? '<span class="cause-owner ' + c.ownerClass + '">' + c.owner + '</span>' : '') +
       '</div>';
     }
     html += '</div>';
@@ -258,13 +261,13 @@ const DiagramRenderer = (function () {
       var s = data.steps[i];
       var isLast = i === data.steps.length - 1;
       html += '<div class="reason-step">' +
-        '<div class="reason-step-num">' + s.num + '</div>' +
+        '<div class="reason-step-num" aria-hidden="true">' + s.num + '</div>' +
         '<h4>' + s.title + '</h4>' +
-        '<div class="reason-step-latin">' + s.latin + '</div>' +
+        '<div class="reason-step-latin">' + (s.sub || s.latin || '') + '</div>' +
         '<p>' + s.text + '</p>' +
         '<div class="reason-step-example">' + s.example + '</div>';
       if (!isLast) {
-        html += '<div class="reason-arrow">' + SVG_ARROW + '</div>';
+        html += '<div class="reason-arrow" aria-hidden="true">' + SVG_ARROW + '</div>';
       }
       html += '</div>';
     }
@@ -273,7 +276,7 @@ const DiagramRenderer = (function () {
     if (data.note) {
       var noteText = typeof data.note === 'string' ? data.note : data.note.html || '';
       html += '<div class="reason-note reveal">' +
-        '<div class="reason-note-icon">' + SVG_INFO + '</div>' +
+        '<div class="reason-note-icon" aria-hidden="true">' + SVG_INFO + '</div>' +
         '<div class="reason-note-text">' + noteText + '</div>' +
       '</div>';
     }
@@ -289,14 +292,14 @@ const DiagramRenderer = (function () {
       var item = data.items[i];
       var style = 'border-color:' + item.borderColor + ';background:' + item.bgColor + ';';
       itemsHtml += '<div class="purpose-desire" style="' + style + '">' +
-        '<div class="purpose-desire-icon">' + item.icon + '</div>' +
+        '<div class="purpose-desire-icon" aria-hidden="true">' + item.icon + '</div>' +
         '<h4>' + item.title + '</h4>' +
         '<p>' + item.text + '</p>' +
       '</div>';
     }
     itemsHtml += '</div>';
 
-    var convergeHtml = '<div class="purpose-converge">' +
+    var convergeHtml = '<div class="purpose-converge" aria-hidden="true">' +
       SVG_CONVERGE +
       '<span class="purpose-converge-label">' + data.convergeLabel + '</span>' +
     '</div>';
@@ -324,6 +327,35 @@ const DiagramRenderer = (function () {
     '</div>';
   }
 
+  // ── Utilidades ────────────────────────────────────────────
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function labelsOf(nodes) {
+    var out = [];
+    for (var i = 0; i < nodes.length; i++) out.push(nodes[i].label);
+    return escapeHtml(out.join(', '));
+  }
+
+  function semMovimento() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function setMeta(selector, attr, value) {
+    var el = document.head.querySelector(selector);
+    if (!el) {
+      el = document.createElement(selector.indexOf('link') === 0 ? 'link' : 'meta');
+      var m = selector.match(/\[(\w+)="([^"]+)"\]/);
+      if (m) el.setAttribute(m[1], m[2]);
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, value);
+  }
+
   // ── Render Section Wrapper ────────────────────────────────
 
   function renderSection(diagram, index) {
@@ -342,15 +374,18 @@ const DiagramRenderer = (function () {
 
     var renderFn = renderers[diagram.type];
     var content = renderFn ? renderFn(diagram) : '';
+    var nota = diagram.notaEditor ?
+      '<aside class="nota-editor reveal">' + diagram.notaEditor + '</aside>' : '';
 
-    return '<section class="diagram-section" id="bloco' + (index + 1) + '">' +
+    return '<section class="diagram-section" id="bloco' + (index + 1) + '" aria-labelledby="bloco' + (index + 1) + '-titulo">' +
       '<div class="container">' +
         '<div class="diagram-header reveal">' +
-          '<div class="diagram-number">' + num + '</div>' +
-          '<h2 class="diagram-title">' + diagram.title + '</h2>' +
+          '<div class="diagram-number" aria-hidden="true">' + num + '</div>' +
+          '<h2 class="diagram-title" id="bloco' + (index + 1) + '-titulo">' + diagram.title + '</h2>' +
           '<p class="diagram-subtitle">' + diagram.subtitle + '</p>' +
         '</div>' +
         content +
+        nota +
       '</div>' +
     '</section>';
   }
@@ -358,29 +393,45 @@ const DiagramRenderer = (function () {
   // ── Observer Setup ────────────────────────────────────────
 
   function attachObservers() {
-    // Reveal on scroll
-    var revealEls = document.querySelectorAll('.reveal');
-    if (revealEls.length) {
-      var revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            revealObserver.unobserve(entry.target);
+    // Revelar ao rolar (desligado para quem pede movimento reduzido).
+    // Tudo o que já passou do pé da tela é revelado, mesmo numa rolagem
+    // rápida ou num salto de âncora: nada fica invisível para trás.
+    var pendentes = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.visible)'));
+    if (pendentes.length) {
+      if (semMovimento()) {
+        pendentes.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        var agendado = false;
+        var revelar = function () {
+          agendado = false;
+          var limite = window.innerHeight * 0.92;
+          pendentes = pendentes.filter(function (el) {
+            if (el.getBoundingClientRect().top < limite) {
+              el.classList.add('visible');
+              return false;
+            }
+            return true;
+          });
+          if (!pendentes.length) {
+            window.removeEventListener('scroll', agendar);
+            window.removeEventListener('resize', agendar);
           }
-        });
-      }, { threshold: 0.15 });
-
-      revealEls.forEach(function (el) {
-        revealObserver.observe(el);
-      });
+        };
+        var agendar = function () {
+          if (!agendado) { agendado = true; window.requestAnimationFrame(revelar); }
+        };
+        window.addEventListener('scroll', agendar, { passive: true });
+        window.addEventListener('resize', agendar);
+        revelar();
+      }
     }
 
-    // Active nav item tracking
+    // Item ativo da navegação entre diagramas
     var navItems = document.querySelectorAll('.diagram-nav-item');
     var sections = [];
     navItems.forEach(function (item) {
       var href = item.getAttribute('href');
-      if (href && href.startsWith('#')) {
+      if (href && href.charAt(0) === '#') {
         var section = document.getElementById(href.substring(1));
         if (section) {
           sections.push({ el: section, nav: item });
@@ -388,14 +439,18 @@ const DiagramRenderer = (function () {
       }
     });
 
-    if (sections.length) {
+    if (sections.length && 'IntersectionObserver' in window) {
       var navObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            navItems.forEach(function (ni) { ni.classList.remove('active'); });
+            navItems.forEach(function (ni) {
+              ni.classList.remove('active');
+              ni.removeAttribute('aria-current');
+            });
             for (var i = 0; i < sections.length; i++) {
               if (sections[i].el === entry.target) {
                 sections[i].nav.classList.add('active');
+                sections[i].nav.setAttribute('aria-current', 'true');
                 break;
               }
             }
@@ -407,6 +462,82 @@ const DiagramRenderer = (function () {
         navObserver.observe(s.el);
       });
     }
+
+    // Um bloco que recebe foco pelo link da navegação fica visível na hora
+    navItems.forEach(function (item) {
+      item.addEventListener('click', function () {
+        var alvo = document.getElementById(item.getAttribute('href').substring(1));
+        if (alvo) {
+          alvo.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+        }
+      });
+    });
+  }
+
+  // ── Vídeo: miniatura que vira player só no clique ─────────
+
+  function montarVideo(container, videoId, rotuloAula) {
+    if (!container || !videoId) return;
+    var rotulo = 'Assistir: ' + rotuloAula;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'yt-lite';
+    btn.setAttribute('aria-label', rotulo);
+    btn.style.backgroundImage = "url('https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg')";
+    btn.innerHTML = '<span>▶ Assistir à aula</span>';
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?rel=0&autoplay=1';
+      f.title = rotuloAula;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.setAttribute('allowfullscreen', '');
+      btn.replaceWith(f);
+      f.focus();
+    });
+    container.innerHTML = '';
+    container.appendChild(btn);
+  }
+
+  // ── Anterior / próxima ────────────────────────────────────
+
+  function linkAula(curso, aula, tipo) {
+    var seta = tipo === 'prev' ? '←' : '→';
+    var legenda = tipo === 'prev' ? seta + ' Aula anterior' : 'Próxima aula ' + seta;
+    return '<a class="aula-nav-link aula-nav-link--' + tipo + '" href="aula.html?curso=' + encodeURIComponent(curso) + '&amp;n=' + aula.n + '"' +
+      (tipo === 'prev' ? ' rel="prev"' : ' rel="next"') + '>' +
+      '<small>' + legenda + '</small>' +
+      '<span>' + escapeHtml(aula.rotulo + ': ' + aula.titulo) + '</span>' +
+    '</a>';
+  }
+
+  function renderPager(curso, course, n) {
+    var pager = document.getElementById('aulaPager');
+    if (!pager) return;
+    var aulas = course.aulas;
+    var html = '';
+    html += n > 1 ? linkAula(curso, aulas[n - 2], 'prev') : '<span class="aula-nav-link aula-nav-vazio" aria-hidden="true"></span>';
+    html += '<a class="aula-nav-link aula-nav-link--curso" href="' + course.pagina + '"><small>Curso</small><span>Todas as aulas</span></a>';
+    html += n < aulas.length ? linkAula(curso, aulas[n], 'next') : '<span class="aula-nav-link aula-nav-vazio" aria-hidden="true"></span>';
+    pager.innerHTML = html;
+  }
+
+  // ── Aula não encontrada ───────────────────────────────────
+
+  function naoEncontrada() {
+    document.title = 'Aula não encontrada — Prof. Henrique Elfes';
+    var titleEl = document.getElementById('aulaTitle');
+    if (titleEl) titleEl.textContent = 'Aula não encontrada';
+    var descEl = document.getElementById('aulaDesc');
+    if (descEl) {
+      descEl.innerHTML = 'O endereço não corresponde a nenhuma aula. Veja a lista em ' +
+        '<a href="historia-filosofia.html">História da Filosofia</a> ou em ' +
+        '<a href="religioes.html">As Grandes Religiões</a>.';
+    }
+    var tagEl = document.getElementById('aulaTag');
+    if (tagEl) tagEl.hidden = true;
+    var video = document.getElementById('videoSection');
+    if (video) video.hidden = true;
   }
 
   // ── Init ──────────────────────────────────────────────────
@@ -417,50 +548,94 @@ const DiagramRenderer = (function () {
     var n = parseInt(params.get('n'), 10);
 
     if (!window.AULAS_DATA || !AULAS_DATA[curso]) {
-      var titleEl = document.getElementById('aulaTitle');
-      if (titleEl) titleEl.textContent = 'Aula nao encontrada';
+      naoEncontrada();
       return;
     }
 
     var course = AULAS_DATA[curso];
 
+    // Pequena História: as aulas têm páginas próprias (o <head> já redireciona)
+    if (course.pastas) {
+      var destino = (n >= 1 && n <= course.pastas.length) ? '/aulas/' + course.pastas[n - 1] + '/' : '/' + course.pagina;
+      window.location.replace(destino);
+      return;
+    }
+
     if (!n || n < 1 || n > course.aulas.length) {
-      var titleEl = document.getElementById('aulaTitle');
-      if (titleEl) titleEl.textContent = 'Aula nao encontrada';
+      naoEncontrada();
       return;
     }
 
     var aula = course.aulas[n - 1];
+    var rotuloCompleto = aula.rotulo + ': ' + aula.titulo;
 
-    // Back link to course page
+    // Voltar ao curso
     var backLink = document.getElementById('aulaBack');
     if (backLink) backLink.href = course.pagina;
+    var backText = document.getElementById('aulaBackText');
+    if (backText) backText.textContent = course.nome;
 
-    // Hero content
+    // Metadados
+    var descricao = aula.desc + ' ' + course.nome + ', aula de ' + aula.professor + '.';
+    document.title = rotuloCompleto + ' — ' + course.nome + ' — Prof. Henrique Elfes';
+    setMeta('meta[name="description"]', 'content', descricao);
+    setMeta('meta[property="og:title"]', 'content', rotuloCompleto + ' — ' + course.nome);
+    setMeta('meta[property="og:description"]', 'content', descricao);
+    setMeta('link[rel="canonical"]', 'href',
+      'https://prof-henrique-elfes.vercel.app/aula.html?curso=' + curso + '&n=' + n);
+
+    // Topo
     var tagEl = document.getElementById('aulaTag');
     var titleEl = document.getElementById('aulaTitle');
     var descEl = document.getElementById('aulaDesc');
-    var videoEl = document.getElementById('aulaVideo');
+    var profEl = document.getElementById('aulaProfessor');
+    var metaEl = document.getElementById('aulaMeta');
 
-    document.title = 'Aula ' + aula.n + ': ' + aula.titulo + ' — Prof. Henrique Elfes';
-    if (tagEl) tagEl.textContent = 'Aula ' + aula.n + ' — ' + aula.bloco;
-    if (titleEl) titleEl.innerHTML = aula.tituloHtml || aula.titulo || '';
+    if (tagEl) tagEl.textContent = course.nome + ' · ' + aula.rotulo;
+    if (titleEl) titleEl.textContent = aula.titulo;
     if (descEl) descEl.textContent = aula.desc || '';
-    if (videoEl && aula.video) {
-      videoEl.src = 'https://www.youtube.com/embed/' + aula.video + '?rel=0';
+    if (profEl) {
+      var outro = aula.professor !== 'Henrique Elfes';
+      profEl.innerHTML = 'Aula de <strong>' + escapeHtml(aula.professor) + '</strong>' +
+        (outro ? ' <span class="aula-professor-obs">(não é do Prof. Henrique Elfes)</span>' : '') +
+        (aula.notaAutoria ? '<span class="aula-professor-nota">' + escapeHtml(aula.notaAutoria) + '</span>' : '');
+      if (outro) profEl.classList.add('aula-professor--convidado');
+      profEl.hidden = false;
+    }
+    if (metaEl) {
+      var partes = [];
+      if (aula.publicado) partes.push('Publicada no YouTube em ' + aula.publicado);
+      if (aula.duracao) partes.push('duração ' + aula.duracao);
+      if (partes.length) {
+        metaEl.textContent = partes.join(' · ') + '.' + (course.contexto && !aula.avulsa ? ' ' + course.contexto : '');
+        metaEl.hidden = false;
+      }
+    }
+
+    // Vídeo
+    montarVideo(document.getElementById('aulaVideo'), aula.video, rotuloCompleto);
+    var fonteEl = document.getElementById('aulaVideoFonte');
+    if (fonteEl && aula.video) {
+      fonteEl.innerHTML = 'No canal: <a href="https://www.youtube.com/watch?v=' + encodeURIComponent(aula.video) +
+        '" target="_blank" rel="noopener">“' + escapeHtml(aula.tituloCanal || aula.titulo) + '”</a>';
+      fonteEl.hidden = false;
     }
 
     var diagramNav = document.getElementById('diagramNav');
     var diagramNavInner = document.getElementById('diagramNavInner');
     var diagramsContainer = document.getElementById('diagramsContainer');
-    var comingSoon = document.getElementById('comingSoon');
+    var semMaterial = document.getElementById('semMaterial');
+    var aviso = document.getElementById('diagramasAviso');
+    var avisoTexto = document.getElementById('diagramasAvisoTexto');
 
     if (aula.diagrams && aula.diagrams.length > 0) {
-      // Show diagram nav, hide coming soon
-      if (diagramNav) diagramNav.style.display = '';
-      if (comingSoon) comingSoon.style.display = 'none';
+      if (diagramNav) diagramNav.hidden = false;
+      if (semMaterial) semMaterial.hidden = true;
+      if (aviso && avisoTexto && course.diagramasAviso) {
+        avisoTexto.textContent = course.diagramasAviso;
+        aviso.hidden = false;
+      }
 
-      // Build nav items
       if (diagramNavInner) {
         var navHtml = '';
         for (var i = 0; i < aula.diagrams.length; i++) {
@@ -471,7 +646,6 @@ const DiagramRenderer = (function () {
         diagramNavInner.innerHTML = navHtml;
       }
 
-      // Render all diagrams
       if (diagramsContainer) {
         var sectionsHtml = '';
         for (var j = 0; j < aula.diagrams.length; j++) {
@@ -480,31 +654,13 @@ const DiagramRenderer = (function () {
         diagramsContainer.innerHTML = sectionsHtml;
       }
 
-      // Attach scroll observers
       attachObservers();
     } else {
-      // No diagrams — show coming soon, hide nav
-      if (diagramNav) diagramNav.style.display = 'none';
-      if (comingSoon) comingSoon.style.display = '';
+      if (diagramNav) diagramNav.hidden = true;
+      if (semMaterial) semMaterial.hidden = false;
     }
 
-    // Prev / next navigation
-    var prevLink = document.getElementById('aulaPrev');
-    var nextLink = document.getElementById('aulaNext');
-
-    if (prevLink && n > 1) {
-      prevLink.style.visibility = 'visible';
-      prevLink.href = 'aula.html?curso=' + curso + '&n=' + (n - 1);
-      var prevSpan = prevLink.querySelector('span');
-      if (prevSpan) prevSpan.textContent = 'Aula anterior';
-    }
-
-    if (nextLink && n < course.aulas.length) {
-      nextLink.style.visibility = 'visible';
-      nextLink.href = 'aula.html?curso=' + curso + '&n=' + (n + 1);
-      var nextSpan = nextLink.querySelector('span');
-      if (nextSpan) nextSpan.textContent = 'Proxima aula';
-    }
+    renderPager(curso, course, n);
   }
 
   // ── Public API ────────────────────────────────────────────

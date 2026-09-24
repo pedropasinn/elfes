@@ -537,6 +537,14 @@
   document.addEventListener('keydown', function (ev) {
     if (!aberto) return;
     if (ev.key === 'Escape') fechar();
+    if (ev.key === 'Tab') {   // mantém o foco dentro do painel enquanto ele está aberto
+      var foc = gaveta.querySelectorAll('button, a[href]');
+      if (!foc.length) return;
+      var primeiro = foc[0], ultimo = foc[foc.length - 1];
+      if (ev.shiftKey && document.activeElement === primeiro) { ultimo.focus(); ev.preventDefault(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { primeiro.focus(); ev.preventDefault(); }
+      else if (!gaveta.contains(document.activeElement)) { primeiro.focus(); ev.preventDefault(); }
+    }
     if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') vizinho(ev.key === 'ArrowRight' ? 1 : -1);
   });
   gaveta.addEventListener('click', function (ev) {

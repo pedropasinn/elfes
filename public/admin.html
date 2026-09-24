@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>Admin - Dúvidas | Prof. Henrique Elfes</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -238,10 +240,11 @@
   <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="login-screen">
     <h2>Admin - Dúvidas</h2>
-    <p style="color: var(--text-light); margin-bottom: 24px; font-size: 15px;">Acesse o painel de respostas dos alunos.</p>
-    <input type="password" id="senhaInput" placeholder="Senha de administrador" autofocus>
-    <button onclick="doLogin()">Entrar</button>
-    <p class="login-error" id="loginError">Senha incorreta.</p>
+    <p style="color: var(--text-light); margin-bottom: 24px; font-size: 15px;">Arquivo das dúvidas enviadas antes do encerramento do formulário.</p>
+    <label for="senhaInput" class="sr-only" style="position:absolute;left:-9999px;">Senha de administrador</label>
+    <input type="password" id="senhaInput" placeholder="Senha de administrador" autocomplete="current-password" autofocus>
+    <button type="button" id="btnEntrar">Entrar</button>
+    <p class="login-error" id="loginError" role="alert">Senha incorreta.</p>
   </div>
 
   <!-- ADMIN PANEL (hidden until login) -->
@@ -260,9 +263,9 @@
       </div>
     </div>
     <div class="admin-bar">
-      <input type="text" id="searchInput" placeholder="Buscar por nome, email ou dúvida..." style="flex:1;min-width:200px;">
-      <button class="btn-csv" onclick="exportCSV()">Exportar CSV</button>
-      <button onclick="loadData()">Atualizar</button>
+      <input type="text" id="searchInput" aria-label="Buscar dúvidas" placeholder="Buscar por nome, email ou dúvida..." style="flex:1;min-width:200px;">
+      <button type="button" class="btn-csv" id="btnCSV">Exportar CSV</button>
+      <button type="button" id="btnAtualizar">Atualizar</button>
     </div>
     <div class="container">
       <div class="cards-grid" id="cardsGrid"></div>
@@ -274,94 +277,131 @@
   </div>
 
   <script>
+    // A senha fica só em memória e vai no header Authorization, nunca na URL.
+    // Todo dado vindo do aluno é inserido com textContent (sem innerHTML).
     let senha = '';
     let allData = [];
 
-    // Login
-    document.getElementById('senhaInput').addEventListener('keydown', (e) => {
+    const $ = (id) => document.getElementById(id);
+    const str = (v) => (v === null || v === undefined) ? '' : (typeof v === 'string' ? v : String(v));
+
+    function authHeaders() {
+      return { 'Authorization': 'Bearer ' + senha };
+    }
+
+    function el(tag, className, text) {
+      const e = document.createElement(tag);
+      if (className) e.className = className;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    $('senhaInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') doLogin();
     });
+    $('btnEntrar').addEventListener('click', doLogin);
+    $('btnAtualizar').addEventListener('click', () => loadData());
+    $('btnCSV').addEventListener('click', exportCSV);
 
     async function doLogin() {
-      senha = document.getElementById('senhaInput').value;
+      senha = $('senhaInput').value;
+      const erro = $('loginError');
       try {
-        const res = await fetch(`/api/duvidas?senha=${encodeURIComponent(senha)}`);
-        if (!res.ok) throw new Error();
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('adminPanel').style.display = '';
-        await loadData();
+        const res = await fetch('/api/duvidas', { headers: authHeaders(), cache: 'no-store' });
+        if (!res.ok) {
+          erro.textContent = res.status === 503
+            ? 'Leitura desativada: ADMIN_PASSWORD não está configurada no servidor.'
+            : 'Senha incorreta.';
+          throw new Error(String(res.status));
+        }
+        const json = await res.json();
+        $('loginScreen').style.display = 'none';
+        $('adminPanel').style.display = '';
+        mostrar(json);
       } catch {
-        document.getElementById('loginError').style.display = 'block';
+        erro.style.display = 'block';
       }
     }
 
     async function loadData() {
-      const res = await fetch(`/api/duvidas?senha=${encodeURIComponent(senha)}`);
-      const json = await res.json();
-      allData = json.duvidas || [];
-      document.getElementById('totalCount').textContent = json.total;
+      const res = await fetch('/api/duvidas', { headers: authHeaders(), cache: 'no-store' });
+      if (!res.ok) return;
+      mostrar(await res.json());
+    }
 
-      if (allData.length > 0) {
-        const avg = (allData.reduce((s, d) => s + d.satisfacao, 0) / allData.length).toFixed(1);
-        document.getElementById('avgSat').textContent = avg;
-      }
-
+    function mostrar(json) {
+      allData = Array.isArray(json.duvidas) ? json.duvidas : [];
+      $('totalCount').textContent = str(json.total);
+      const notas = allData.map(d => Number(d.satisfacao)).filter(n => Number.isFinite(n));
+      $('avgSat').textContent = notas.length
+        ? (notas.reduce((s, n) => s + n, 0) / notas.length).toFixed(1)
+        : '-';
       renderCards(allData);
     }
 
     function renderCards(data) {
-      const grid = document.getElementById('cardsGrid');
-      const empty = document.getElementById('emptyState');
+      const grid = $('cardsGrid');
+      const empty = $('emptyState');
+      grid.replaceChildren();
 
       if (data.length === 0) {
-        grid.innerHTML = '';
         empty.style.display = '';
         return;
       }
-
       empty.style.display = 'none';
-      grid.innerHTML = data.map(d => {
-        const date = new Date(d.data).toLocaleDateString('pt-BR', {
+
+      for (const d of data) {
+        const dt = new Date(d.data);
+        const date = isNaN(dt) ? str(d.data) : dt.toLocaleDateString('pt-BR', {
           day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
-        const satClass = d.satisfacao <= 4 ? 'sat-low' : d.satisfacao <= 7 ? 'sat-mid' : 'sat-high';
-        const feedbackHtml = d.feedback
-          ? `<div class="card-feedback">"${d.feedback}"</div>`
-          : '';
+        const sat = Number(d.satisfacao);
+        const satClass = sat <= 4 ? 'sat-low' : sat <= 7 ? 'sat-mid' : 'sat-high';
 
-        return `
-          <div class="duvida-card">
-            <div class="card-top">
-              <span class="card-aula">${d.aula}</span>
-              <span class="card-date">${date}</span>
-            </div>
-            <div class="card-question">${d.duvida}</div>
-            <div class="card-meta">
-              <span><strong>${d.nome}</strong></span>
-              <span>${d.email}</span>
-              <span>Via ${d.como_conheceu}</span>
-              <span class="satisfaction-badge ${satClass}">${d.satisfacao}</span>
-            </div>
-            ${feedbackHtml}
-          </div>
-        `;
-      }).join('');
+        const card = el('div', 'duvida-card');
+        const top = el('div', 'card-top');
+        top.append(el('span', 'card-aula', str(d.aula)), el('span', 'card-date', date));
+        card.append(top, el('div', 'card-question', str(d.duvida)));
+
+        const meta = el('div', 'card-meta');
+        const nome = el('span');
+        nome.append(el('strong', null, str(d.nome)));
+        meta.append(
+          nome,
+          el('span', null, str(d.email)),
+          el('span', null, 'Via ' + str(d.como_conheceu)),
+          el('span', 'satisfaction-badge ' + satClass, str(d.satisfacao))
+        );
+        card.append(meta);
+
+        if (str(d.feedback)) {
+          card.append(el('div', 'card-feedback', '"' + str(d.feedback) + '"'));
+        }
+        grid.append(card);
+      }
     }
 
-    // Search filter
-    document.getElementById('searchInput').addEventListener('input', (e) => {
+    $('searchInput').addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase();
       const filtered = allData.filter(d =>
-        d.nome.toLowerCase().includes(q) ||
-        d.email.toLowerCase().includes(q) ||
-        d.duvida.toLowerCase().includes(q) ||
-        d.aula.toLowerCase().includes(q)
+        [d.nome, d.email, d.duvida, d.aula].some(v => str(v).toLowerCase().includes(q))
       );
       renderCards(filtered);
     });
 
-    function exportCSV() {
-      window.open(`/api/duvidas?senha=${encodeURIComponent(senha)}&format=csv`);
+    // Baixa o CSV com fetch + Blob, para a senha não ir na URL.
+    async function exportCSV() {
+      const res = await fetch('/api/duvidas?format=csv', { headers: authHeaders(), cache: 'no-store' });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'duvidas.csv';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
   </script>
 </body>

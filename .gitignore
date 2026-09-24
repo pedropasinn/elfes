@@ -5,3 +5,8 @@ Cursos/HF/transcricoes/
 Cursos/GR/transcricoes/
 Cursos/PHGI/transcricoes/
 .claude/
+# pesquisa documental e arquivos grandes (fora do site público)
+pesquisa/
+# relatórios da auditoria ficam locais (citam dados pessoais e detalhes de segurança); só os padrões vão para o git
+docs/auditoria-2026-09/*
+!docs/auditoria-2026-09/PADROES.md
