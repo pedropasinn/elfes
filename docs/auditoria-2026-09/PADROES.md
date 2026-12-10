@@ -1,6 +1,6 @@
 # Padrões para os ajustes da auditoria (branch `ajustes-auditoria`)
 
-Domínio: `https://prof-henrique-elfes.vercel.app`. Todo texto em pt-BR, com acentos.
+Use a origem HTTPS definida em `tools/site/comum.py` para URLs públicas. Na troca de domínio, siga [o guia de migração](../../MIGRACAO-CLOUDFLARE.md). Todo texto em pt-BR, com acentos.
 Datas: Henrique Elfes (1958–2026), morto em 21/09/2026. Sempre no passado quando se fala da vida dele.
 
 ## Menu único das páginas de site (substitui as seis versões atuais)
@@ -55,13 +55,13 @@ Coloque no `<head>`, adaptando o título, a descrição e a URL:
 
 ```html
 <meta name="description" content="…150–160 caracteres…">
-<link rel="canonical" href="https://prof-henrique-elfes.vercel.app/<caminho>">
+<link rel="canonical" href="https://DOMINIO-DO-MEMORIAL/<caminho>">
 <meta property="og:type" content="website">            <!-- article nas aulas -->
 <meta property="og:site_name" content="Prof. Henrique Elfes">
 <meta property="og:title" content="…">
 <meta property="og:description" content="…">
-<meta property="og:url" content="https://prof-henrique-elfes.vercel.app/<caminho>">
-<meta property="og:image" content="https://prof-henrique-elfes.vercel.app/imagens/og-henrique-elfes.jpg">
+<meta property="og:url" content="https://DOMINIO-DO-MEMORIAL/<caminho>">
+<meta property="og:image" content="https://DOMINIO-DO-MEMORIAL/imagens/og-henrique-elfes.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">

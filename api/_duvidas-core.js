@@ -1,24 +1,7 @@
-// Lógica única do endpoint /api/duvidas, usada pela função da Vercel
-// (api/duvidas.js) e pelo servidor local (server.js).
-// Arquivos em api/ que começam com "_" não viram funções na Vercel.
-//
-// Situação desde 09/2026: o envio de dúvidas foi encerrado (o professor
-// faleceu em 21/09/2026). POST responde 410. A leitura (admin) só existe
-// para exportar o que ainda estiver guardado e exige ADMIN_PASSWORD.
-
-const crypto = require('crypto');
-const fs = require('fs');
+// Regras compartilhadas pelo Worker e pelo servidor Express local.
+const crypto = require('node:crypto');
 
 const MSG_ENCERRADO = 'O envio de dúvidas foi encerrado.';
-
-function readDB(dbPath) {
-  try {
-    const data = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
-}
 
 // Comparação em tempo constante. O SHA-256 iguala o tamanho dos buffers,
 // exigência do timingSafeEqual, sem vazar o tamanho da senha.
@@ -26,12 +9,6 @@ function senhaConfere(recebida, esperada) {
   const a = crypto.createHash('sha256').update(String(recebida)).digest();
   const b = crypto.createHash('sha256').update(String(esperada)).digest();
   return crypto.timingSafeEqual(a, b);
-}
-
-function senhaDoHeader(req) {
-  const h = (req.headers && req.headers.authorization) || '';
-  const m = /^Bearer\s+(.+)$/i.exec(h);
-  return m ? m[1] : null;
 }
 
 function texto(v) {
@@ -56,41 +33,43 @@ function gerarCSV(data) {
   return '﻿' + [header, ...linhas].join('\r\n') + '\r\n';
 }
 
-function createHandler({ dbPath }) {
-  return (req, res) => {
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-
-    if (req.method === 'POST') {
-      return res.status(410).json({ erro: MSG_ENCERRADO });
-    }
-
-    if (req.method === 'GET' || req.method === 'HEAD') {
-      const esperada = process.env.ADMIN_PASSWORD;
-      if (!esperada) {
-        return res.status(503).json({ erro: 'Leitura das dúvidas desativada: ADMIN_PASSWORD não configurada.' });
-      }
-      const recebida = senhaDoHeader(req);
-      if (!recebida || !senhaConfere(recebida, esperada)) {
-        res.setHeader('WWW-Authenticate', 'Bearer');
-        return res.status(401).json({ erro: 'Senha de admin inválida.' });
-      }
-
-      const data = readDB(dbPath);
-      const format = req.query && req.query.format;
-
-      if (format === 'csv' || req.formatoCSV === true) {
-        res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-        res.setHeader('Content-Disposition', 'attachment; filename="duvidas.csv"');
-        return res.status(200).send(gerarCSV(data));
-      }
-
-      return res.status(200).json({ total: data.length, duvidas: data.slice().reverse() });
-    }
-
-    res.setHeader('Allow', 'GET, POST');
-    return res.status(405).json({ erro: 'Método não permitido.' });
+async function responderDuvidas({ method, authorization, formatoCSV, senhaAdmin, lerDuvidas }) {
+  const headers = {
+    'Cache-Control': 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow'
   };
+  function json(status, dados) {
+    headers['Content-Type'] = 'application/json; charset=utf-8';
+    return new Response(method === 'HEAD' ? null : JSON.stringify(dados), { status, headers });
+  }
+
+  if (method === 'POST') return json(410, { erro: MSG_ENCERRADO });
+  if (method !== 'GET' && method !== 'HEAD') {
+    headers.Allow = 'GET, HEAD, POST';
+    return json(405, { erro: 'Método não permitido.' });
+  }
+  if (!senhaAdmin) {
+    return json(503, { erro: 'Leitura das dúvidas desativada: ADMIN_PASSWORD não configurada.' });
+  }
+  const bearer = /^Bearer\s+(.+)$/i.exec(authorization || '');
+  if (!bearer || !senhaConfere(bearer[1], senhaAdmin)) {
+    headers['WWW-Authenticate'] = 'Bearer';
+    return json(401, { erro: 'Senha de admin inválida.' });
+  }
+
+  let dados;
+  try {
+    dados = await lerDuvidas();
+    if (!Array.isArray(dados)) throw new TypeError();
+  } catch {
+    return json(503, { erro: 'Não foi possível ler o arquivo de dúvidas.' });
+  }
+  if (formatoCSV) {
+    headers['Content-Type'] = 'text/csv; charset=utf-8';
+    headers['Content-Disposition'] = 'attachment; filename="duvidas.csv"';
+    return new Response(method === 'HEAD' ? null : gerarCSV(dados), { headers });
+  }
+  return json(200, { total: dados.length, duvidas: dados.slice().reverse() });
 }
 
-module.exports = { createHandler, gerarCSV, celulaCSV, senhaConfere, MSG_ENCERRADO };
+module.exports = { responderDuvidas, gerarCSV, celulaCSV, senhaConfere, MSG_ENCERRADO };

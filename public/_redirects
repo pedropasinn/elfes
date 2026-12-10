@@ -1,0 +1,3 @@
+/ /index.html 200
+/aulas/:aula /aulas/:aula/ 301
+/aulas/:aula/ /aulas/:aula/index.html 200

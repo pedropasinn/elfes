@@ -310,7 +310,7 @@
         const res = await fetch('/api/duvidas', { headers: authHeaders(), cache: 'no-store' });
         if (!res.ok) {
           erro.textContent = res.status === 503
-            ? 'Leitura desativada: ADMIN_PASSWORD não está configurada no servidor.'
+            ? (await res.json()).erro
             : 'Senha incorreta.';
           throw new Error(String(res.status));
         }

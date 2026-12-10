@@ -1,37 +1,32 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Projeto
 
-## Project Overview
+Memorial e acervo do professor de filosofia Henrique Elfes (1958–2026), falecido em 21/09/2026. O site reúne cursos gratuitos, a biografia (`sobre.html`), uma linha do tempo baseada no inventário documental (`acervo.html`) e o envio de materiais por e-mail (`contribuir.html`). Pequena História das Grandes Ideias tem 17 páginas de aula estáticas. História da Filosofia e As Grandes Religiões usam `aula.html`.
 
-Memorial and archive site for Prof. Henrique Elfes (1958–2026), philosophy professor, who died on 21/09/2026. It hosts his free courses (Pequena História das Grandes Ideias: 17 static lesson pages; História da Filosofia and As Grandes Religiões via the dynamic `aula.html`), a biography/in memoriam page (`sobre.html`), the documentary archive with an exploratory timeline (`acervo.html`, data generated from the research inventory) and a page to send materials by e-mail (`contribuir.html`). All content is in Brazilian Portuguese, with accents. Speak of him in the past tense.
+Escreva em português do Brasil, com acentos. Fale da vida do professor no passado. Preserve suas falas e slides. Para corrigir um erro do autor, acrescente um `<aside class="nota-editor">` com a correção e a fonte. Corrija diretamente os erros da redação do site. As aulas 4, 5 e 7 de História da Filosofia são de Marcelo Consentino e a aula 8 é de Marcus Boeira.
 
-Editorial policy: never rewrite what he said or what his slides say — errors that come from him get an `<aside class="nota-editor">` with the correction and the source; errors introduced by the site's own writing are corrected. Lessons 4, 5 and 7 of História da Filosofia are by Marcelo Consentino and lesson 8 by Marcus Boeira.
+## Desenvolvimento
 
-## Development
+Use Node.js 22.19 ou superior e instale as dependências com `npm ci`.
 
-```bash
-npm run dev        # starts Express server on localhost:3000
-```
+| Comando | Uso |
+| --- | --- |
+| `npm run dev:worker` | Testar o Worker, os assets, os cabeçalhos e a API no Wrangler local |
+| `npm run dev` | Servir o site com Express na porta 3000, ajustável com `PORT` |
 
-No build step, no tests, no linter. The site is plain HTML/CSS/JS served statically by Express, deployed to Vercel.
+## Arquitetura
 
-## Architecture
+- O frontend é HTML, CSS e JavaScript em `public/`, sem etapa de compilação. O Worker serve esse diretório conforme `wrangler.jsonc`. `public/_redirects` resolve a página inicial e os diretórios das aulas.
+- `public/_headers` define a CSP, a política de referência e o cache. A CSP permite scripts inline usados pelas páginas. Renomeie imagens ao trocar seu conteúdo, pois o cache delas é imutável. O Worker reutiliza o primeiro bloco global desse arquivo nas respostas da API.
+- `worker.mjs` e `server.js` chamam `api/_duvidas-core.js`. O formulário está encerrado. `POST /api/duvidas` retorna 410. `GET` e `HEAD` exigem `Authorization: Bearer <senha>`. Sem `ADMIN_PASSWORD`, a leitura retorna 503. Use `GET /api/duvidas?format=csv` para exportar o CSV com neutralização de fórmulas.
+- O Express lê `db/duvidas.json`. O Worker pode ler uma cópia de arquivo no binding KV opcional `DUVIDAS_ARQUIVO`. Guarde dados pessoais e segredos fora de `public/` e do Git.
+- Consulte [MIGRACAO-CLOUDFLARE.md](MIGRACAO-CLOUDFLARE.md) para testar, configurar segredos, preparar os metadados e publicar no domínio escolhido.
 
-- **Frontend**: Static files in `public/` — HTML pages, `css/style.css`, `js/script.js`. No framework, no bundler.
-- **Backend**: the Q&A form was closed after his death. `api/_duvidas-core.js` is the single handler used by `api/duvidas.js` (Vercel, `/tmp`, ephemeral) and `server.js` (local, `db/`). POST returns 410; admin reading requires the `ADMIN_PASSWORD` env var (no fallback) sent as `Authorization: Bearer`.
-- **Headers/cache**: `vercel.json` sets security headers (CSP with `'unsafe-inline'` because of inline scripts) and long immutable cache for images — when an image changes, change its file name.
-- **Generators**: `tools/gerar_acervo.py` (acervo data from `pesquisa/corpus/consolidado/inventario-mestre.csv`), `tools/otimizar_imagens.py` (lesson images → WebP 800/1600, rewrites tags), `tools/site/*.py` (scripts that generated index/curso/historia-filosofia/religioes/videos/sobre; run `python3 tools/site/paginas.py public` from `tools/site/`).
-- **Standards**: `docs/auditoria-2026-09/PADROES.md` (single nav/footer, metadata, lesson-page components). Audit reports in `docs/auditoria-2026-09/`.
-- **`pesquisa/`** (documentary research, transcriptions, ~4 GB) is git-ignored and must never be committed: the repo is public.
-- **Transcription tool**: `tools/transcrever.py` — standalone Python script that downloads audio from a YouTube playlist via `yt-dlp` and transcribes with OpenAI Whisper. Outputs to `Cursos/HF/transcricoes/`.
-- **Course content**: `Cursos/` — organized by course: PHGI, HF, GR, TRV.
+## Conteúdo e ferramentas
 
-## API Endpoints
-
-- `POST /api/duvidas` — 410 (form closed)
-- `GET /api/duvidas` with `Authorization: Bearer <ADMIN_PASSWORD>` — list (503 if the env var is unset); `&format=csv` exports CSV with formula neutralization
-
-## Content Data
-
-`Cursos/PHGI/modulos.md` contains all YouTube video links and Google Drive PDF links for the 3 course modules. This is the source of truth for lesson URLs used across the site.
+- `Cursos/` organiza os cursos PHGI, HF, GR e TRV. Em `Cursos/PHGI/modulos.md` estão as URLs de referência para os vídeos do YouTube e os PDFs do Google Drive dos três módulos.
+- `tools/gerar_acervo.py` gera dados do acervo a partir de `pesquisa/corpus/consolidado/inventario-mestre.csv`. A pasta local `pesquisa/` contém pesquisa e transcrições (cerca de 4 GB) e deve ficar fora do Git.
+- `tools/otimizar_imagens.py` gera WebP de 800 e 1600 pixels para as aulas e atualiza as tags. Os geradores em `tools/site/` produzem as páginas de início, cursos, vídeos e biografia. Exemplo a partir da raiz: `python3 tools/site/paginas.py public`.
+- `tools/transcrever.py` baixa áudio de playlists com `yt-dlp`, transcreve com Whisper e salva em `Cursos/HF/transcricoes/`.
+- [Padrões editoriais](docs/auditoria-2026-09/PADROES.md) descreve menu, rodapé, metadados e componentes das aulas. Os relatórios da auditoria ficam em `docs/auditoria-2026-09/`.
